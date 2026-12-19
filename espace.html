@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon espace — DAYA</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%235B6B52'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='30' text-anchor='middle' fill='white'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="bar">
+    <button class="sq burger" aria-label="Menu">☰</button>
+    <nav class="links">
+      <a href="index.html#mission">Notre mission</a>
+      <a href="index.html#services">Nos services</a>
+      <a href="offrir.html">Offrir DAYA</a>
+      <a href="accompagnante.html">Devenir accompagnante</a>
+    </nav>
+    <a class="brand" href="index.html">DAYA</a>
+    <div class="right"></div>
+  </div>
+</header>
+
+<section class="tight" style="padding-top:16px">
+  <div class="wrap espace">
+    <aside class="side">
+      <div class="who"><small class="muted">Mon espace</small><b id="who"></b></div>
+      <a href="#tableau">Tableau de bord</a>
+      <a href="#forfaits">Forfaits et tarifs</a>
+      <a href="#accompagnement">Mon accompagnement</a>
+      <a href="#disponibilites">Mes disponibilités</a>
+      <a href="#cartes">Mes cartes-cadeaux</a>
+      <a href="#cagnottes">Mes cagnottes</a>
+      <a href="#contributions">Mes contributions</a>
+      <a href="#reservations">Mes réservations</a>
+      <a href="#infos">Mes informations</a>
+      <a href="#" id="logout" style="margin-top:8px;border-top:1px solid var(--line);border-radius:0">Se déconnecter</a>
+    </aside>
+
+    <main>
+      <!-- Tableau de bord -->
+      <div class="panel" id="p-tableau">
+        <span class="chip">Bienvenue</span>
+        <h2 id="hello"></h2>
+        <p class="lead">Votre espace vous permet de composer votre accompagnement, d’indiquer vos disponibilités et de retrouver vos cartes-cadeaux et cagnottes.</p>
+        <div class="notice">DAYA est en phase de préinscription au Québec. Les demandes enregistrées ici nous aident à ouvrir les services là où ils sont attendus. Aucun paiement n’est encaissé pour l’instant.</div>
+        <div class="kpi" id="kpi"></div>
+        <div class="grid2">
+          <div class="card"><h3>Composer mon accompagnement</h3><p class="muted">Choisissez vos services, votre forfait et votre zone.</p><a class="btn btn-dark btn-sm" href="#accompagnement">Commencer <span class="ic">→</span></a></div>
+          <div class="card dark"><h3>Offrir DAYA</h3><p class="muted">Une carte-cadeau seule, ou une cagnotte entre proches.</p><a class="btn btn-light btn-sm" href="offrir.html">Offrir <span class="ic">→</span></a></div>
+        </div>
+      </div>
+
+      <!-- Forfaits -->
+      <div class="panel" id="p-forfaits">
+        <span class="chip">Forfaits et tarifs</span>
+        <h2>Un accompagnement à votre rythme.</h2>
+        <p class="lead">Trois durées, un accompagnement composé selon vos besoins.</p>
+        <div class="grid3" id="forfaits-grid"></div>
+        <div class="notice mt">Les tarifs officiels sont en cours de finalisation et vous seront communiqués en priorité, dans cet espace et par courriel, avant l’ouverture des services. Indiquer le forfait qui vous intéresse nous aide à construire une offre juste.</div>
+      </div>
+
+      <!-- Accompagnement -->
+      <div class="panel" id="p-accompagnement">
+        <span class="chip">Mon accompagnement</span>
+        <h2>Composez ce dont vous avez besoin.</h2>
+        <form id="form-a" class="card">
+          <div>
+            <div class="small" style="font-weight:500;margin-bottom:8px">Services souhaités</div>
+            <div class="choices" id="services-list"></div>
+          </div>
+          <div>
+            <div class="small" style="font-weight:500;margin-bottom:8px">Durée</div>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="forfait" value="15"><b>15 jours</b><small>Les premiers instants</small></label>
+              <label class="opt"><input type="radio" name="forfait" value="30"><b>30 jours</b><small>Retrouver son équilibre</small></label>
+              <label class="opt"><input type="radio" name="forfait" value="60"><b>60 jours</b><small>S’installer dans sa nouvelle vie</small></label>
+            </div>
+          </div>
+          <label>Zone d’intervention<input name="zone" placeholder="Ville, quartier ou code postal" required></label>
+          <label>Précisions <span class="hint">(facultatif)</span><textarea name="notes" placeholder="Jumeaux, allergies, langue parlée, animaux, ce qui compte pour vous…"></textarea></label>
+          <button class="btn btn-dark" type="submit">Enregistrer mon accompagnement <span class="ic">→</span></button>
+          <div id="a-out"></div>
+        </form>
+      </div>
+
+      <!-- Disponibilités -->
+      <div class="panel" id="p-disponibilites">
+        <span class="chip">Mes disponibilités</span>
+        <h2>Quand souhaitez-vous que DAYA soit là ?</h2>
+        <form id="form-d" class="card">
+          <div class="row">
+            <label>Date prévue de la naissance <span class="hint">(ou date de naissance)</span><input type="date" name="dateNaissance"></label>
+            <label>Début souhaité de l’accompagnement<input type="date" name="dateDebut"></label>
+          </div>
+          <div>
+            <div class="small" style="font-weight:500;margin-bottom:8px">Moments privilégiés</div>
+            <div class="choices">
+              <label class="choice"><input type="checkbox" name="moments[]" value="matin"><span><b>Matinées</b></span></label>
+              <label class="choice"><input type="checkbox" name="moments[]" value="apres-midi"><span><b>Après-midis</b></span></label>
+              <label class="choice"><input type="checkbox" name="moments[]" value="soir"><span><b>Soirées</b></span></label>
+              <label class="choice"><input type="checkbox" name="moments[]" value="nuit"><span><b>Nuits</b></span></label>
+              <label class="choice"><input type="checkbox" name="moments[]" value="fin-de-semaine"><span><b>Fins de semaine</b></span></label>
+            </div>
+          </div>
+          <button class="btn btn-dark" type="submit">Enregistrer mes disponibilités <span class="ic">→</span></button>
+          <div id="d-out"></div>
+        </form>
+      </div>
+
+      <!-- Cartes-cadeaux -->
+      <div class="panel" id="p-cartes">
+        <span class="chip">Mes cartes-cadeaux</span>
+        <h2>Vos cartes, offertes ou reçues.</h2>
+        <form id="form-act" class="card mb">
+          <h3>Activer une carte-cadeau</h3>
+          <div class="row" style="align-items:end">
+            <label>Code reçu<input name="code" placeholder="DAYA-XXXXXX" required></label>
+            <button class="btn btn-dark" type="submit">Activer <span class="ic">→</span></button>
+          </div>
+          <div id="act-out"></div>
+        </form>
+        <div id="cartes-list"></div>
+      </div>
+
+      <!-- Cagnottes -->
+      <div class="panel" id="p-cagnottes">
+        <span class="chip">Mes cagnottes</span>
+        <h2>Vos cagnottes collectives.</h2>
+        <p><a class="btn btn-dark btn-sm" href="offrir.html#ensemble">Créer une nouvelle cagnotte <span class="ic">→</span></a></p>
+        <div id="cagnottes-list" class="stack"></div>
+      </div>
+
+      <!-- Contributions -->
+      <div class="panel" id="p-contributions">
+        <span class="chip">Mes contributions</span>
+        <h2>Les cadeaux auxquels vous avez participé.</h2>
+        <div id="contrib-list"></div>
+      </div>
+
+      <!-- Réservations -->
+      <div class="panel" id="p-reservations">
+        <span class="chip">Mes réservations</span>
+        <h2>Vos demandes d’accompagnement.</h2>
+        <div id="resa-list"></div>
+      </div>
+
+      <!-- Infos -->
+      <div class="panel" id="p-infos">
+        <span class="chip">Mes informations</span>
+        <h2>Vos coordonnées.</h2>
+        <form id="form-i" class="card">
+          <div class="row"><label>Prénom<input name="prenom" required></label><label>Nom<input name="nom" required></label></div>
+          <div class="row"><label>Courriel<input type="email" name="courriel" disabled></label><label>Téléphone<input type="tel" name="telephone"></label></div>
+          <label>Ville ou code postal<input name="ville" required></label>
+          <button class="btn btn-dark" type="submit">Enregistrer <span class="ic">→</span></button>
+          <div id="i-out"></div>
+        </form>
+      </div>
+    </main>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="brand" style="text-align:left">DAYA</div>
+        <p class="small" style="max-width:34ch;margin-top:8px">Accompagnement postnatal à domicile. <em>Daya</em> signifie compassion et bienveillance en sanskrit.</p>
+        <p class="small">Québec · En phase de préinscription — aucun paiement n’est encaissé avant l’ouverture officielle des services.</p>
+      </div>
+      <div class="cols">
+        <div><a href="index.html#mission">Notre mission</a><a href="index.html#services">Nos services</a><a href="index.html#rythme">Nos forfaits</a></div>
+        <div><a href="offrir.html">Offrir DAYA</a><a href="offrir.html#ensemble">Créer une cagnotte</a><a href="accompagnante.html">Devenir accompagnante</a></div>
+        <div><a href="connexion.html">Se connecter</a><a href="inscription.html">Créer un compte</a><a href="mailto:bonjour@mydaya.ca">bonjour@mydaya.ca</a></div>
+      </div>
+    </div>
+    <div class="word">DAYA</div>
+    <p class="small center" style="margin-top:20px">© 2026 DAYA · mydaya.ca · Tous droits réservés</p>
+  </div>
+</footer>
+<script src="assets/daya.js"></script>
+<script>
+(() => {
+  const u = DAYA.requireUser(); if (!u) return;
+  const $ = s => document.querySelector(s);
+  const ok = (sel, msg) => { $(sel).innerHTML = '<div class="notice ok">' + msg + '</div>'; };
+
+  $('#who').textContent = u.prenom + ' ' + u.nom;
+  $('#hello').textContent = 'Bonjour ' + u.prenom + '.';
+  $('#logout').addEventListener('click', e => { e.preventDefault(); DAYA.logout(); location.href = 'index.html'; });
+
+  /* Navigation entre panneaux */
+  function go() {
+    const id = (location.hash || '#tableau').slice(1);
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+    document.querySelectorAll('.side a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
+    window.scrollTo({ top: 0 });
+    refresh();
+  }
+  window.addEventListener('hashchange', go);
+
+  /* Forfaits */
+  const FOR = [['15', 'Les premiers instants', 'Le retour à la maison, en douceur.'], ['30', 'Retrouver son équilibre', 'Un mois pour récupérer, dormir, manger.'], ['60', 'S’installer dans sa nouvelle vie', 'Deux mois pour bâtir un quotidien serein.']];
+  function renderForfaits() {
+    const i = DAYA.interest() || {};
+    $('#forfaits-grid').innerHTML = FOR.map(([k, t, d], idx) => `
+      <div class="card ${i.forfait === k ? 'dark' : ''}">
+        <div class="small muted">0${idx + 1}/03</div>
+        <h3 style="margin:8px 0 4px">${k} jours</h3>
+        <div style="font-family:var(--serif);font-size:1.1rem">${t}</div>
+        <p class="muted small" style="margin:10px 0 14px">${d}</p>
+        <div class="pill" style="margin-bottom:14px">Tarif communiqué au lancement</div><br>
+        <button class="btn ${i.forfait === k ? 'btn-light' : 'btn-dark'} btn-sm" data-forfait="${k}">${i.forfait === k ? 'Forfait retenu ✓' : 'Ce forfait m’intéresse'}</button>
+      </div>`).join('');
+    document.querySelectorAll('[data-forfait]').forEach(b => b.addEventListener('click', () => { DAYA.saveInterest({ forfait: b.dataset.forfait }); refresh(); }));
+  }
+
+  /* Accompagnement */
+  const fa = $('#form-a');
+  $('#services-list').innerHTML = DAYA.SERVICES.map(s => `<label class="choice"><input type="checkbox" name="services[]" value="${DAYA.esc(s)}"><span><b>${DAYA.esc(s)}</b></span></label>`).join('');
+  fa.addEventListener('submit', e => { e.preventDefault(); const f = DAYA.form(fa); DAYA.saveInterest({ services: f.services || [], forfait: f.forfait || (DAYA.interest() || {}).forfait, zone: f.zone, notes: f.notes }); ok('#a-out', 'Votre accompagnement est enregistré. Nous reviendrons vers vous avec les tarifs et les disponibilités dans votre zone.'); refresh(); });
+
+  /* Disponibilités */
+  const fd = $('#form-d');
+  fd.addEventListener('submit', e => { e.preventDefault(); const f = DAYA.form(fd); DAYA.saveInterest({ dateNaissance: f.dateNaissance, dateDebut: f.dateDebut, moments: f.moments || [] }); ok('#d-out', 'Vos disponibilités sont enregistrées.'); refresh(); });
+
+  /* Cartes */
+  const fact = $('#form-act');
+  fact.addEventListener('submit', e => { e.preventDefault(); const f = DAYA.form(fact); try { const g = DAYA.activateCard(f.code); ok('#act-out', 'Carte activée. Votre solde apparaît ci-dessous et sera utilisable à l’ouverture des services.'); refresh(); } catch (err) { $('#act-out').innerHTML = '<div class="notice err">' + DAYA.esc(err.message) + '</div>'; } });
+  function renderCartes() {
+    const gifts = DAYA.gifts(); const cags = DAYA.myCagnottes().filter(c => (u.cartes || []).includes(c.code));
+    const rows = gifts.map(g => `<tr><td><b>${g.code}</b><br><small class="muted">${g.userId === u.id ? 'Offerte par vous à ' + DAYA.esc(g.beneficiaires) : 'Offerte par ' + DAYA.esc(g.prenomOffrant)}</small></td><td>${g.forfait === 'libre' ? DAYA.money(g.montant) : DAYA.esc(DAYA.FORFAITS[g.forfait])}</td><td>${g.envoi === 'date' && g.dateEnvoi ? 'Envoi le ' + DAYA.date(g.dateEnvoi) : 'Remise en main propre'}</td><td><span class="pill">${g.statut}</span></td></tr>`)
+      .concat(cags.map(c => `<tr><td><b>${c.code}</b><br><small class="muted">Cagnotte « ${DAYA.esc(c.nom)} »</small></td><td>${DAYA.money(DAYA.total(c))} <small class="muted">collectés</small></td><td>Clôture ${DAYA.date(c.dateCloture)}</td><td><span class="pill ok">activée</span></td></tr>`));
+    $('#cartes-list').innerHTML = rows.length ? `<div class="card" style="padding:10px 16px"><table><thead><tr><th>Carte</th><th>Valeur</th><th>Remise</th><th>Statut</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>` : '<p class="muted">Aucune carte-cadeau pour l’instant. <a href="offrir.html" style="text-decoration:underline">Offrir DAYA</a></p>';
+  }
+
+  /* Cagnottes */
+  function renderCagnottes() {
+    const list = DAYA.myCagnottes();
+    $('#cagnottes-list').innerHTML = list.length ? list.map(c => { const t = DAYA.total(c), o = Number(c.objectif) || 0, p = o ? Math.min(100, Math.round(t / o * 100)) : 0; return `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+          <div><h3>${DAYA.esc(c.nom)}</h3><small class="muted">Pour ${DAYA.esc(c.beneficiaires)} · clôture ${DAYA.date(c.dateCloture)} · code ${c.code}</small></div>
+          <a class="btn btn-light btn-sm" href="cagnotte.html?id=${c.id}">Voir et partager <span class="ic">→</span></a>
+        </div>
+        <div class="progress mt" style="margin-top:16px"><i style="width:${p}%"></i></div>
+        <div class="small muted" style="margin-top:8px">${DAYA.money(t)} sur ${DAYA.money(o)} · ${c.contributions.length} participant${c.contributions.length > 1 ? 's' : ''}</div>
+      </div>`; }).join('') : '<p class="muted">Vous n’avez pas encore de cagnotte.</p>';
+  }
+
+  /* Contributions */
+  function renderContrib() {
+    const list = DAYA.myContributions();
+    $('#contrib-list').innerHTML = list.length ? `<div class="card" style="padding:10px 16px"><table><thead><tr><th>Cagnotte</th><th>Montant</th><th>Date</th><th>Statut</th></tr></thead><tbody>${list.map(k => `<tr><td><a href="cagnotte.html?id=${k.cagnotte.id}" style="text-decoration:underline">${DAYA.esc(k.cagnotte.nom)}</a></td><td>${DAYA.money(k.montant)}</td><td>${DAYA.date(k.createdAt)}</td><td><span class="pill">intention</span></td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">Aucune contribution pour l’instant.</p>';
+  }
+
+  /* Réservations */
+  function renderResa() {
+    const i = DAYA.interest();
+    $('#resa-list').innerHTML = i && (i.services || i.forfait) ? `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><h3>Demande de préinscription</h3><span class="pill">en attente de l’ouverture</span></div>
+        <table style="margin-top:12px">
+          <tr><th>Forfait</th><td>${i.forfait ? DAYA.esc(DAYA.FORFAITS[i.forfait]) : '—'}</td></tr>
+          <tr><th>Services</th><td>${(i.services || []).map(DAYA.esc).join(', ') || '—'}</td></tr>
+          <tr><th>Zone</th><td>${DAYA.esc(i.zone || '—')}</td></tr>
+          <tr><th>Début souhaité</th><td>${i.dateDebut ? DAYA.date(i.dateDebut) : '—'}</td></tr>
+          <tr><th>Moments</th><td>${(i.moments || []).join(', ') || '—'}</td></tr>
+        </table>
+        <p class="small muted" style="margin:14px 0 0">La réservation ferme sera proposée dès l’ouverture des services dans votre zone.</p>
+      </div>` : '<p class="muted">Aucune réservation. <a href="#accompagnement" style="text-decoration:underline">Composez votre accompagnement</a> pour enregistrer une demande.</p>';
+  }
+
+  /* Infos */
+  const fi = $('#form-i');
+  fi.addEventListener('submit', e => { e.preventDefault(); const f = DAYA.form(fi); DAYA.updateUser({ prenom: f.prenom, nom: f.nom, telephone: f.telephone, ville: f.ville }); ok('#i-out', 'Vos informations sont à jour.'); $('#who').textContent = f.prenom + ' ' + f.nom; });
+
+  function refresh() {
+    const user = DAYA.user(); const i = DAYA.interest() || {};
+    ['prenom', 'nom', 'courriel', 'telephone', 'ville'].forEach(k => fi[k].value = user[k] || '');
+    fa.zone.value = i.zone || user.ville || ''; fa.notes.value = i.notes || '';
+    fa.querySelectorAll('[name="services[]"]').forEach(c => c.checked = (i.services || []).includes(c.value));
+    fa.querySelectorAll('[name=forfait]').forEach(r => r.checked = r.value === i.forfait);
+    fd.dateNaissance.value = i.dateNaissance || ''; fd.dateDebut.value = i.dateDebut || '';
+    fd.querySelectorAll('[name="moments[]"]').forEach(c => c.checked = (i.moments || []).includes(c.value));
+    $('#kpi').innerHTML = [['Forfait', i.forfait ? i.forfait + ' jours' : '—'], ['Services', (i.services || []).length || '—'], ['Cartes-cadeaux', DAYA.gifts().length || '—'], ['Cagnottes', DAYA.myCagnottes().length || '—']].map(([k, v]) => `<div class="stat"><b>${v}</b><small>${k}</small></div>`).join('');
+    renderForfaits(); renderCartes(); renderCagnottes(); renderContrib(); renderResa();
+  }
+  go();
+})();
+</script>
+</body>
+</html>

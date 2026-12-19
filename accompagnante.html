@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devenir accompagnante DAYA — Faites de votre bienveillance un métier.</title>
+<meta name="description" content="Rejoignez DAYA et accompagnez les familles à domicile après la naissance : jours, nuits, repas, foyer. Posez votre candidature.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%235B6B52'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='30' text-anchor='middle' fill='white'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="bar">
+    <button class="sq burger" aria-label="Menu">☰</button>
+    <nav class="links">
+      <a href="index.html#mission">Notre mission</a>
+      <a href="index.html#services">Nos services</a>
+      <a href="offrir.html">Offrir DAYA</a>
+      <a href="accompagnante.html">Devenir accompagnante</a>
+    </nav>
+    <a class="brand" href="index.html">DAYA</a>
+    <div class="right"></div>
+  </div>
+</header>
+
+<section class="hero compact">
+  <div class="wrap">
+    <div class="frame">
+      <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?w=1800&h=900&fit=crop&q=75&auto=format" alt="Deux mains qui se tiennent">
+      <h1 style="font-size:clamp(2.2rem,5.5vw,4.4rem)">Faites de votre <em>bienveillance</em> un métier.</h1>
+      <p class="sub">DAYA cherche des personnes de confiance pour accompagner les familles chez elles, durant les premières semaines après la naissance.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="two" style="align-items:end;margin-bottom:34px">
+      <div><span class="chip">Vos possibilités d’intervention</span><h2>Chaque famille a ses besoins. Vous choisissez les vôtres.</h2></div>
+      <p class="lead">Selon votre expérience, vos disponibilités et ce que vous aimez faire, vous pouvez intervenir sur un ou plusieurs univers.</p>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Accompagnement de jour</h3><p class="muted">Présence au domicile, soutien à la maman, aide aux soins quotidiens du nouveau-né et organisation du quotidien familial.</p></div>
+      <div class="card"><h3>Accompagnement de nuit</h3><p class="muted">Veiller sur bébé pour que les parents dorment. Calme, douceur et vigilance.</p></div>
+      <div class="card"><h3>Repas et cuisine</h3><p class="muted">Préparer des repas nourrissants et réconfortants, adaptés à la récupération après l’accouchement.</p></div>
+      <div class="card"><h3>Foyer et organisation</h3><p class="muted">Entretien léger, rangement, lessive : un foyer apaisé pour que les parents n’aient plus qu’à être parents.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two">
+    <div>
+      <span class="chip">Ce que nous cherchons</span>
+      <h2>Des personnes douces, fiables et discrètes.</h2>
+      <ul class="list-plain mt">
+        <li>Une vraie affinité avec les familles, les nouveau-nés et le foyer.</li>
+        <li>Le sens de la confidentialité et du respect de l’intimité.</li>
+        <li>De la fiabilité : être là, à l’heure, avec le sourire.</li>
+        <li>Une expérience en périnatalité, en soins, en aide familiale ou en cuisine est un atout, pas une obligation.</li>
+      </ul>
+      <img class="mt" src="https://images.unsplash.com/photo-1470116945706-e6bf5d5a53ca?w=900&h=600&fit=crop&q=70&auto=format" alt="Une main tient la main d’un nouveau-né" style="border-radius:18px;height:280px;width:100%;object-fit:cover">
+    </div>
+    <form id="form-c" class="card">
+      <h3>Poser ma candidature</h3>
+      <div class="row"><label>Prénom<input name="prenom" required></label><label>Nom<input name="nom" required></label></div>
+      <div class="row"><label>Courriel<input type="email" name="courriel" required></label><label>Téléphone<input type="tel" name="telephone"></label></div>
+      <label>Ville ou quartier<input name="ville" placeholder="ex. Laval, Rosemont, Longueuil…" required></label>
+      <div>
+        <div class="small" style="font-weight:500;margin-bottom:8px">Interventions qui vous intéressent</div>
+        <div class="choices">
+          <label class="choice"><input type="checkbox" name="interventions[]" value="jour"><span><b>Accompagnement de jour</b></span></label>
+          <label class="choice"><input type="checkbox" name="interventions[]" value="nuit"><span><b>Accompagnement de nuit</b></span></label>
+          <label class="choice"><input type="checkbox" name="interventions[]" value="repas"><span><b>Repas et cuisine</b></span></label>
+          <label class="choice"><input type="checkbox" name="interventions[]" value="foyer"><span><b>Foyer et organisation</b></span></label>
+        </div>
+      </div>
+      <label>Disponibilités<select name="disponibilites"><option value="">Choisir…</option><option>Temps plein</option><option>Temps partiel</option><option>Quelques jours par semaine</option><option>Nuits seulement</option><option>Fins de semaine</option></select></label>
+      <label>Votre expérience<textarea name="experience" placeholder="Parlez-nous de vous : parcours, formations, ce qui vous attire dans ce métier…"></textarea></label>
+      <button class="btn btn-dark" type="submit">Envoyer ma candidature <span class="ic">→</span></button>
+      <div id="c-out"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="brand" style="text-align:left">DAYA</div>
+        <p class="small" style="max-width:34ch;margin-top:8px">Accompagnement postnatal à domicile. <em>Daya</em> signifie compassion et bienveillance en sanskrit.</p>
+        <p class="small">Québec · En phase de préinscription — aucun paiement n’est encaissé avant l’ouverture officielle des services.</p>
+      </div>
+      <div class="cols">
+        <div><a href="index.html#mission">Notre mission</a><a href="index.html#services">Nos services</a><a href="index.html#rythme">Nos forfaits</a></div>
+        <div><a href="offrir.html">Offrir DAYA</a><a href="offrir.html#ensemble">Créer une cagnotte</a><a href="accompagnante.html">Devenir accompagnante</a></div>
+        <div><a href="connexion.html">Se connecter</a><a href="inscription.html">Créer un compte</a><a href="mailto:bonjour@mydaya.ca">bonjour@mydaya.ca</a></div>
+      </div>
+    </div>
+    <div class="word">DAYA</div>
+    <p class="small center" style="margin-top:20px">© 2026 DAYA · mydaya.ca · Tous droits réservés</p>
+  </div>
+</footer>
+<script src="assets/daya.js"></script>
+<script>
+  const fc = document.getElementById('form-c');
+  fc.addEventListener('submit', e => { e.preventDefault(); const f = DAYA.form(fc); DAYA.apply(f); document.getElementById('c-out').innerHTML = '<div class="notice ok">Merci ' + DAYA.esc(f.prenom) + '. Votre candidature est bien reçue. Nous vous écrirons à ' + DAYA.esc(f.courriel) + ' pour faire connaissance.</div>'; fc.querySelector('button[type=submit]').disabled = true; });
+</script>
+</body>
+</html>

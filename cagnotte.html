@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cagnotte DAYA — Contribuer au cadeau</title>
+<meta name="description" content="Contribuez à une cagnotte collective DAYA pour offrir du repos et un accompagnement postnatal aux nouveaux parents.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%235B6B52'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='30' text-anchor='middle' fill='white'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="bar">
+    <button class="sq burger" aria-label="Menu">☰</button>
+    <nav class="links">
+      <a href="index.html#mission">Notre mission</a>
+      <a href="index.html#services">Nos services</a>
+      <a href="offrir.html">Offrir DAYA</a>
+      <a href="accompagnante.html">Devenir accompagnante</a>
+    </nav>
+    <a class="brand" href="index.html">DAYA</a>
+    <div class="right"></div>
+  </div>
+</header>
+
+<section class="tight" style="padding-top:20px">
+  <div class="wrap" id="app"></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="brand" style="text-align:left">DAYA</div>
+        <p class="small" style="max-width:34ch;margin-top:8px">Accompagnement postnatal à domicile. <em>Daya</em> signifie compassion et bienveillance en sanskrit.</p>
+        <p class="small">Québec · En phase de préinscription — aucun paiement n’est encaissé avant l’ouverture officielle des services.</p>
+      </div>
+      <div class="cols">
+        <div><a href="index.html#mission">Notre mission</a><a href="index.html#services">Nos services</a><a href="index.html#rythme">Nos forfaits</a></div>
+        <div><a href="offrir.html">Offrir DAYA</a><a href="offrir.html#ensemble">Créer une cagnotte</a><a href="accompagnante.html">Devenir accompagnante</a></div>
+        <div><a href="connexion.html">Se connecter</a><a href="inscription.html">Créer un compte</a><a href="mailto:bonjour@mydaya.ca">bonjour@mydaya.ca</a></div>
+      </div>
+    </div>
+    <div class="word">DAYA</div>
+    <p class="small center" style="margin-top:20px">© 2026 DAYA · mydaya.ca · Tous droits réservés</p>
+  </div>
+</footer>
+<script src="assets/daya.js"></script>
+<script>
+(() => {
+  const id = DAYA.param('id');
+  const app = document.getElementById('app');
+  const U = 'https://images.unsplash.com/photo-';
+  function render() {
+    const c = DAYA.cagnotte(id);
+    if (!c) { app.innerHTML = '<div class="narrow center"><span class="chip">Cagnotte</span><h2>Cette cagnotte est introuvable.</h2><p class="lead mt">Dans cette phase de préinscription, chaque cagnotte est conservée dans le navigateur où elle a été créée. <a href="offrir.html#ensemble" style="text-decoration:underline">Créer une cagnotte</a></p></div>'; return; }
+    const total = DAYA.total(c), obj = Number(c.objectif) || 0, pct = obj ? Math.min(100, Math.round(total / obj * 100)) : 0;
+    const n = c.contributions.length, closed = c.statut === 'fermée' || (c.dateCloture && new Date(c.dateCloture + 'T23:59:59') < new Date());
+    const link = location.origin + location.pathname + '?id=' + c.id;
+    const txt = encodeURIComponent('Offrons du repos à ' + c.beneficiaires + ' avec DAYA : ' + link);
+    const photo = c.photo || (U + '1476703993599-0035a21b17a9?w=1400&h=800&fit=crop&q=70&auto=format');
+    app.innerHTML = `
+      ${DAYA.param('nouvelle') ? '<div class="notice ok mb">Votre cagnotte est créée. Partagez le lien ci-dessous avec vos proches. Référence : <b>' + c.code + '</b>.</div>' : ''}
+      <div class="two">
+        <div>
+          <div class="card" style="padding:0;overflow:hidden"><img src="${photo}" alt="" style="width:100%;height:380px;object-fit:cover"></div>
+          <div class="card mt">
+            <span class="chip">Message de ${DAYA.esc(c.prenomOrg)}</span>
+            <p style="font-family:var(--serif);font-size:1.35rem;line-height:1.35;margin:0">« ${DAYA.esc(c.message)} »</p>
+          </div>
+          <div class="mt">
+            <div class="small" style="font-weight:500;margin-bottom:8px">Partager cette cagnotte</div>
+            <div class="share">
+              <button class="btn btn-light btn-sm" id="copy">Copier le lien</button>
+              <a class="btn btn-light btn-sm" href="mailto:?subject=${encodeURIComponent('Un cadeau DAYA pour ' + c.beneficiaires)}&body=${txt}">Courriel</a>
+              <a class="btn btn-light btn-sm" href="sms:?&body=${txt}">SMS</a>
+              <a class="btn btn-light btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text=${txt}">WhatsApp</a>
+              <a class="btn btn-light btn-sm" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}">Facebook</a>
+            </div>
+          </div>
+        </div>
+        <div>
+          <span class="chip">Cagnotte collective</span>
+          <h1 style="font-size:clamp(2rem,4.5vw,3.3rem)">${DAYA.esc(c.nom)}</h1>
+          <p class="lead" style="margin-top:14px">Pour <b>${DAYA.esc(c.beneficiaires)}</b> · ${c.forfait === 'libre' ? 'Objectif libre' : 'Forfait ' + DAYA.esc(DAYA.FORFAITS[c.forfait])}</p>
+          <div class="card mt">
+            <div class="progress"><i style="width:${pct}%"></i></div>
+            <div class="stats" style="margin-top:14px">
+              <div class="stat"><b>${DAYA.money(total)}</b><small>collectés</small></div>
+              <div class="stat"><b>${DAYA.money(obj)}</b><small>objectif</small></div>
+              <div class="stat"><b>${n}</b><small>participant${n > 1 ? 's' : ''}</small></div>
+            </div>
+            <p class="small muted" style="margin:14px 0 0">${closed ? 'Cagnotte clôturée le ' + DAYA.date(c.dateCloture) + '. Le montant sera converti en carte-cadeau DAYA pour les parents.' : 'Clôture le ' + DAYA.date(c.dateCloture) + '. À la clôture, le montant collecté devient une carte-cadeau DAYA.'}</p>
+          </div>
+          ${closed ? '' : `
+          <form id="form-k" class="card mt">
+            <h3>Contribuer au cadeau</h3>
+            <div class="row">
+              <label>Montant ($ CA)<input type="number" name="montant" min="5" step="5" placeholder="ex. 50" required></label>
+              <label>Votre prénom<input name="prenom" placeholder="ex. Sophie"></label>
+            </div>
+            <label>Votre courriel <span class="hint">(pour confirmer votre contribution à l’ouverture)</span><input type="email" name="courriel" required></label>
+            <label>Un message personnel <span class="hint">(facultatif)</span><textarea name="message" placeholder="Un mot doux pour les parents…"></textarea></label>
+            <label class="choice"><input type="checkbox" name="anonyme" value="1"><span><b>Contribuer anonymement</b><small>Votre prénom n’apparaîtra pas sur la cagnotte.</small></span></label>
+            <button class="btn btn-dark" type="submit">Contribuer au cadeau <span class="ic">→</span></button>
+            <p class="small muted" style="margin:0">Phase de préinscription : votre contribution est enregistrée comme une intention. Le paiement par carte de crédit sera demandé à l’ouverture des services.</p>
+            <div id="k-out"></div>
+          </form>`}
+          <div class="mt">
+            <div class="small" style="font-weight:500;margin-bottom:10px">Mots des proches</div>
+            <div class="msgs">${n ? c.contributions.slice().reverse().map(k => '<div class="msg"><b>' + (k.anonyme ? 'Anonyme' : DAYA.esc(k.prenom || 'Un proche')) + '</b> · ' + DAYA.money(k.montant) + (k.message ? '<br>' + DAYA.esc(k.message) : '') + '</div>').join('') : '<p class="muted small">Soyez la première personne à contribuer.</p>'}</div>
+          </div>
+        </div>
+      </div>`;
+    const copy = document.getElementById('copy');
+    if (copy) copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(link); copy.textContent = 'Lien copié ✓'; } catch (e) { prompt('Copiez ce lien :', link); } });
+    const fk = document.getElementById('form-k');
+    if (fk) fk.addEventListener('submit', e => { e.preventDefault(); const f = DAYA.form(fk); DAYA.contribute(c.id, { montant: Number(f.montant), prenom: f.prenom, courriel: f.courriel, message: f.message, anonyme: !!f.anonyme }); history.replaceState(null, '', location.pathname + '?id=' + c.id + '&merci=1'); render(); document.querySelector('.progress').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    if (DAYA.param('merci')) { const p = document.querySelector('.card .progress'); if (p) p.closest('.card').insertAdjacentHTML('afterbegin', '<div class="notice ok mb">Merci pour votre contribution. Elle est enregistrée, sans prélèvement pour l’instant.</div>'); }
+  }
+  render();
+})();
+</script>
+</body>
+</html>

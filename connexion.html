@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Se connecter — DAYA</title>
+<meta name="description" content="Connectez-vous à votre espace DAYA.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%235B6B52'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='30' text-anchor='middle' fill='white'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="bar">
+    <button class="sq burger" aria-label="Menu">☰</button>
+    <nav class="links">
+      <a href="index.html#mission">Notre mission</a>
+      <a href="index.html#services">Nos services</a>
+      <a href="offrir.html">Offrir DAYA</a>
+      <a href="accompagnante.html">Devenir accompagnante</a>
+    </nav>
+    <a class="brand" href="index.html">DAYA</a>
+    <div class="right"></div>
+  </div>
+</header>
+
+<section class="tight">
+  <div class="wrap narrow">
+    <div class="center"><span class="chip">Se connecter</span><h1 style="font-size:clamp(2rem,4.5vw,3.2rem)">Bon retour parmi nous.</h1></div>
+    <form id="form-l" class="card mt" style="max-width:480px;margin:28px auto 0">
+      <label>Courriel<input type="email" name="courriel" required autocomplete="email"></label>
+      <label>Mot de passe<input type="password" name="motdepasse" required autocomplete="current-password"></label>
+      <button class="btn btn-dark" type="submit">Se connecter <span class="ic">→</span></button>
+      <div id="l-out"></div>
+      <p class="small muted center" style="margin:0">Pas encore de compte ? <a href="inscription.html" style="text-decoration:underline">Créer un compte gratuit</a></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="brand" style="text-align:left">DAYA</div>
+        <p class="small" style="max-width:34ch;margin-top:8px">Accompagnement postnatal à domicile. <em>Daya</em> signifie compassion et bienveillance en sanskrit.</p>
+        <p class="small">Québec · En phase de préinscription — aucun paiement n’est encaissé avant l’ouverture officielle des services.</p>
+      </div>
+      <div class="cols">
+        <div><a href="index.html#mission">Notre mission</a><a href="index.html#services">Nos services</a><a href="index.html#rythme">Nos forfaits</a></div>
+        <div><a href="offrir.html">Offrir DAYA</a><a href="offrir.html#ensemble">Créer une cagnotte</a><a href="accompagnante.html">Devenir accompagnante</a></div>
+        <div><a href="connexion.html">Se connecter</a><a href="inscription.html">Créer un compte</a><a href="mailto:bonjour@mydaya.ca">bonjour@mydaya.ca</a></div>
+      </div>
+    </div>
+    <div class="word">DAYA</div>
+    <p class="small center" style="margin-top:20px">© 2026 DAYA · mydaya.ca · Tous droits réservés</p>
+  </div>
+</footer>
+<script src="assets/daya.js"></script>
+<script>
+  const fl = document.getElementById('form-l');
+  fl.addEventListener('submit', async e => { e.preventDefault(); const f = DAYA.form(fl); try { await DAYA.login(f.courriel, f.motdepasse); location.href = DAYA.param('suite') || 'espace.html'; } catch (err) { document.getElementById('l-out').innerHTML = '<div class="notice err">' + DAYA.esc(err.message) + '</div>'; } });
+</script>
+</body>
+</html>
