@@ -60,23 +60,27 @@ section.tight{padding-top:clamp(32px,4vw,56px)}
 
 /* Nav */
 .nav{position:sticky;top:0;z-index:50;padding:14px 0;background:linear-gradient(var(--ivory) 70%,rgba(251,249,244,0))}
-.nav .bar{max-width:var(--max);margin:0 auto;padding:10px 14px 10px 22px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+.nav .bar{max-width:var(--max);margin:0 auto;padding:10px 14px 10px 22px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:22px}
 .nav .links{display:flex;gap:4px;flex-wrap:wrap}
 .nav .links a{font-size:.85rem;color:var(--muted);padding:6px 10px;border-radius:999px}
 .nav .links a:hover,.nav .links a.on{color:var(--ink);background:var(--cream)}
 .nav .links a+a::before{content:'';}
-.brand{font-family:var(--serif);font-size:1.55rem;letter-spacing:.14em;text-align:center}
-.brand span{color:var(--sage-deep)}
+.brand{display:inline-flex;align-items:center}
+.brand img{height:26px;width:auto;display:block}
 .nav .right{display:flex;gap:8px;justify-content:flex-end;align-items:center}
 .nav .right .login{font-size:.85rem;color:var(--muted);padding:6px 10px}
 .nav .burger{display:none}
+.nav .m-only{display:none}
 @media (max-width:960px){
-  .nav .bar{grid-template-columns:auto 1fr auto;padding:10px 14px}
+  .nav .bar{grid-template-columns:auto 1fr auto;padding:10px 14px;gap:10px}
+  .nav .right{grid-column:2;justify-self:end}
+  .nav .burger{grid-column:3}
+  .brand img{height:22px}
   .nav .links{display:none;position:absolute;left:16px;right:16px;top:74px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;flex-direction:column;box-shadow:var(--shadow)}
   .nav.open .links{display:flex}
   .nav .right .login{display:none}
+  .nav .m-only{display:block;border-top:1px solid var(--line);margin-top:6px;padding-top:10px}
   .nav .burger{display:inline-grid}
-  .brand{text-align:left}
 }
 
 /* Hero */
@@ -230,4 +234,5 @@ th{font-weight:500;color:var(--muted);font-size:.8rem;text-transform:uppercase;l
 .mt{margin-top:28px}.mb{margin-bottom:28px}
 .list-plain{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .list-plain li{display:flex;gap:10px;align-items:flex-start}
+@media (max-width:600px){.nav .right{display:none}}
 .list-plain li::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--sage);margin-top:9px;flex:none}

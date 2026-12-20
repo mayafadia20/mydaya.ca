@@ -118,6 +118,10 @@
       right.innerHTML = u
         ? `<a class="login" href="espace.html">Bonjour ${D.esc(u.prenom || '')}</a><a class="btn btn-dark btn-sm" href="espace.html">Mon espace <span class="ic">→</span></a>`
         : `<a class="login" href="connexion.html">Se connecter</a><a class="btn btn-dark btn-sm" href="inscription.html">Créer un compte <span class="ic">→</span></a>`;
+      const links = document.querySelector('.nav .links');
+      if (links) links.insertAdjacentHTML('beforeend', u
+        ? `<a class="m-only" href="espace.html">Mon espace</a>`
+        : `<a class="m-only" href="connexion.html">Se connecter</a><a class="m-only" style="border:0;margin:0;padding-top:6px" href="inscription.html">Créer un compte</a>`);
     }
     document.querySelectorAll('.nav .links a').forEach(a => { if (a.getAttribute('href').split('#')[0] === page && !a.getAttribute('href').includes('#')) a.classList.add('on'); });
     const burger = document.querySelector('.nav .burger');
