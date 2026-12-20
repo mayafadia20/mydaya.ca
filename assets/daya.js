@@ -3,7 +3,7 @@
    Étape suivante prévue : brancher une base en ligne (ex. Supabase) derrière ces mêmes fonctions. */
 (function () {
   const KEY = 'daya.v1';
-  const empty = { users: [], session: null, interests: [], gifts: [], cagnottes: [], candidatures: [], events: [] };
+  const empty = { users: [], session: null, interests: [], gifts: [], cagnottes: [], candidatures: [], messages: [], events: [] };
 
   function load() { try { return Object.assign({}, empty, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { return Object.assign({}, empty); } }
   function save(db) { localStorage.setItem(KEY, JSON.stringify(db)); }
@@ -89,12 +89,15 @@
     /* ---- candidatures ---- */
     apply(f) { const db = load(); const a = Object.assign({ id: uid('ca'), createdAt: now() }, f); db.candidatures.push(a); save(db); track('candidature', { ville: a.ville }); return a; },
 
+    /* ---- contact ---- */
+    contact(f) { const db = load(); const m = Object.assign({ id: uid('m'), createdAt: now() }, f); db.messages.push(m); save(db); track('message_contact', { sujet: m.sujet }); return m; },
+
     /* ---- mesure (phase de validation) ---- */
     metrics() {
       const db = load();
       const count = (arr, key) => arr.reduce((m, x) => { const v = x[key] || '—'; m[v] = (m[v] || 0) + 1; return m; }, {});
       const services = {}; db.interests.forEach(i => (i.services || []).forEach(s => services[s] = (services[s] || 0) + 1));
-      return { comptes: db.users.length, interets: db.interests.length, services, forfaits: count(db.interests, 'forfait'), cartes: db.gifts.length, cagnottes: db.cagnottes.length, contributions: db.cagnottes.reduce((s, c) => s + c.contributions.length, 0), zones: count(db.users, 'ville'), candidatures: db.candidatures.length, evenements: db.events.length };
+      return { comptes: db.users.length, interets: db.interests.length, services, forfaits: count(db.interests, 'forfait'), cartes: db.gifts.length, cagnottes: db.cagnottes.length, contributions: db.cagnottes.reduce((s, c) => s + c.contributions.length, 0), zones: count(db.users, 'ville'), candidatures: db.candidatures.length, messages: db.messages.length, evenements: db.events.length };
     },
     export() { return JSON.stringify(load(), null, 2); },
 
