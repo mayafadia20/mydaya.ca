@@ -102,6 +102,10 @@
     export() { return JSON.stringify(load(), null, 2); },
 
     /* ---- utilitaires ---- */
+    readPhoto(file) {
+      if (!file) return Promise.resolve(null);
+      return new Promise(res => { const img = new Image(); const url = URL.createObjectURL(file); img.onload = () => { const c = document.createElement('canvas'); const r = Math.min(1, 900 / img.width); c.width = img.width * r; c.height = img.height * r; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', .8)); }; img.onerror = () => res(null); img.src = url; });
+    },
     money(n) { return new Intl.NumberFormat('fr-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0 }).format(Number(n) || 0); },
     date(s) { if (!s) return ''; const d = new Date(s.length === 10 ? s + 'T12:00:00' : s); return d.toLocaleDateString('fr-CA', { day: 'numeric', month: 'long', year: 'numeric' }); },
     esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); },

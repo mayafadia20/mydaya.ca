@@ -65,10 +65,8 @@
             <label class="choice" style="margin-top:10px"><input type="radio" name="forfait" value="libre"><span><b>Un montant libre</b><small>Les parents composent eux-mêmes leur accompagnement.</small></span></label>
           </div>
           <label id="montant-wrap" class="hidden">Montant ($ CA)<input type="number" name="montant" min="25" step="5" placeholder="ex. 250"></label>
-          <div class="row">
-            <label>Prénom(s) des parents<input name="beneficiaires" placeholder="ex. Camille et Louis" required></label>
-            <label>Courriel des parents <span class="hint">(facultatif)</span><input type="email" name="courrielDest" placeholder="pour l’envoi numérique"></label>
-          </div>
+          <label>Prénom(s) des parents<input name="beneficiaires" placeholder="ex. Camille et Louis" required></label>
+          <label>Photo <span class="hint">(facultatif, JPG ou PNG)</span><input type="file" name="photoFile" accept="image/*"></label>
           <label>Votre message<textarea name="message" placeholder="Quelques mots qui les accompagneront…"></textarea></label>
           <div class="choices">
             <label class="choice"><input type="radio" name="envoi" value="date" checked><span><b>Envoyer par courriel à une date choisie</b><small>La carte arrive dans leur boîte de réception le jour J.</small></span></label>
@@ -80,7 +78,6 @@
             <label>Votre courriel<input type="email" name="courrielOffrant" required></label>
           </div>
           <button class="btn btn-dark" type="submit">Enregistrer mon intention de cadeau <span class="ic">→</span></button>
-          <p class="small muted" style="margin:0">Paiement par carte de crédit disponible à l’ouverture. Aucun montant n’est prélevé aujourd’hui.</p>
           <div id="seul-out"></div>
         </form>
       </div>
@@ -161,10 +158,11 @@
     $('#montant-wrap').classList.toggle('hidden', f.forfait !== 'libre');
     $('#date-wrap').classList.toggle('hidden', f.envoi !== 'date');
   });
-  fs.addEventListener('submit', e => {
+  fs.addEventListener('submit', async e => {
     e.preventDefault();
     const f = DAYA.form(fs);
-    const g = DAYA.createGift({ forfait: f.forfait, montant: f.forfait === 'libre' ? Number(f.montant) : null, beneficiaires: f.beneficiaires, courrielDest: f.courrielDest, message: f.message, envoi: f.envoi, dateEnvoi: f.envoi === 'date' ? f.dateEnvoi : null, prenomOffrant: f.prenomOffrant, courrielOffrant: f.courrielOffrant });
+    const photo = await DAYA.readPhoto(fs.photoFile.files[0]);
+    const g = DAYA.createGift({ forfait: f.forfait, montant: f.forfait === 'libre' ? Number(f.montant) : null, beneficiaires: f.beneficiaires, photo, message: f.message, envoi: f.envoi, dateEnvoi: f.envoi === 'date' ? f.dateEnvoi : null, prenomOffrant: f.prenomOffrant, courrielOffrant: f.courrielOffrant });
     $('#seul-out').innerHTML = '<div class="notice ok">Merci ' + DAYA.esc(f.prenomOffrant) + '. Votre intention de cadeau pour <b>' + DAYA.esc(f.beneficiaires) + '</b> est enregistrée (référence ' + g.code + '). Aucun paiement n’a été prélevé. Nous vous écrirons à ' + DAYA.esc(f.courrielOffrant) + ' dès l’ouverture des services.' + (DAYA.user() ? '' : ' <a href="inscription.html" style="text-decoration:underline">Créez un compte</a> pour retrouver vos cartes-cadeaux.') + '</div>';
     fs.querySelector('button[type=submit]').disabled = true;
   });
@@ -175,9 +173,7 @@
   fe.addEventListener('submit', async e => {
     e.preventDefault();
     const f = DAYA.form(fe);
-    let photo = null;
-    const file = fe.photoFile.files[0];
-    if (file) photo = await new Promise(res => { const img = new Image(); const url = URL.createObjectURL(file); img.onload = () => { const c = document.createElement('canvas'); const r = Math.min(1, 900 / img.width); c.width = img.width * r; c.height = img.height * r; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', .8)); }; img.onerror = () => res(null); img.src = url; });
+    const photo = await DAYA.readPhoto(fe.photoFile.files[0]);
     const c = DAYA.createCagnotte({ nom: f.nom, beneficiaires: f.beneficiaires, forfait: f.forfait, objectif: Number(f.objectif), photo, message: f.message, dateCloture: f.dateCloture, prenomOrg: f.prenomOrg, courrielOrg: f.courrielOrg });
     location.href = 'cagnotte.html?id=' + c.id + '&nouvelle=1';
   });
