@@ -138,6 +138,7 @@ section.tight{padding-top:clamp(32px,4vw,56px)}
 .band .inner{position:relative;z-index:1;padding:40px;display:flex;flex-direction:column;justify-content:flex-end;min-height:360px;color:#fff}
 .band::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,40,37,0),rgba(42,40,37,.55))}
 .band .inner>*{position:relative;z-index:2}
+.band .inner.center{justify-content:center;align-items:center}
 .band .mini{display:flex;gap:10px}
 .band .mini img{width:84px;height:84px;border-radius:14px;object-fit:cover;border:2px solid rgba(255,255,255,.6)}
 
