@@ -59,7 +59,7 @@
         <h2>Un accompagnement à votre rythme.</h2>
         <p class="lead">Trois durées, un accompagnement composé selon vos besoins.</p>
         <div class="grid3" id="forfaits-grid"></div>
-        <div class="notice mt">Les tarifs officiels sont en cours de finalisation et vous seront communiqués en priorité, dans cet espace et par courriel, avant l’ouverture des services. Indiquer le forfait qui vous intéresse nous aide à construire une offre juste.</div>
+        <div class="notice mt">Indiquer le forfait qui vous intéresse nous aide à préparer l’ouverture des services dans votre zone.</div>
       </div>
 
       <!-- Accompagnement -->
@@ -206,7 +206,7 @@
         <h3 style="margin:8px 0 4px">${k} jours</h3>
         <div style="font-family:var(--serif);font-size:1.1rem">${t}</div>
         <p class="muted small" style="margin:10px 0 14px">${d}</p>
-        <div class="pill" style="margin-bottom:14px">Tarif communiqué au lancement</div><br>
+        <div class="pill" style="margin-bottom:14px">${DAYA.prix(k)}</div><br>
         <button class="btn ${i.forfait === k ? 'btn-light' : 'btn-dark'} btn-sm" data-forfait="${k}">${i.forfait === k ? 'Forfait retenu ✓' : 'Ce forfait m’intéresse'}</button>
       </div>`).join('');
     document.querySelectorAll('[data-forfait]').forEach(b => b.addEventListener('click', () => { DAYA.saveInterest({ forfait: b.dataset.forfait }); refresh(); }));

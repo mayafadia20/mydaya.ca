@@ -33,6 +33,7 @@
     async login(email, pw) {
       const db = load();
       const u = db.users.find(x => x.courriel === (email || '').trim().toLowerCase());
+      if (u && u.fournisseur === 'google' && !u.pw) throw new Error('Ce compte utilise la connexion Google. Cliquez sur « Continuer avec Google ».');
       if (!u || u.pw !== await hash(pw)) throw new Error('Courriel ou mot de passe incorrect.');
       db.session = u.id; save(db); track('connexion'); return u;
     },
@@ -111,6 +112,30 @@
     esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); },
     form(el) { const o = {}; new FormData(el).forEach((v, k) => { if (k.endsWith('[]')) { (o[k.slice(0, -2)] = o[k.slice(0, -2)] || []).push(v); } else o[k] = v; }); return o; },
     param(k) { return new URLSearchParams(location.search).get(k); },
+    /* Tarifs des forfaits ($ CA). null = pas encore communiqué. */
+    PRIX: { '15': null, '30': null, '60': null },
+    prix(k) { const v = D.PRIX[k]; return v == null ? 'Tarif à venir' : D.money(v); },
+
+    /* ---- connexion Google (Google Identity Services) ---- */
+    GOOGLE_CLIENT_ID: '',
+    googleButton(el, suite) {
+      if (!el) return;
+      if (!D.GOOGLE_CLIENT_ID) { el.classList.add('hidden'); return; }
+      const run = () => {
+        google.accounts.id.initialize({ client_id: D.GOOGLE_CLIENT_ID, callback: async r => { try { await D.loginGoogle(r.credential); location.href = suite || 'espace.html'; } catch (e) { alert(e.message); } } });
+        google.accounts.id.renderButton(el, { theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with', locale: 'fr', width: el.clientWidth || 320 });
+      };
+      if (window.google && google.accounts) run(); else { const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.onload = run; document.head.appendChild(s); }
+    },
+    async loginGoogle(credential) {
+      const p = JSON.parse(decodeURIComponent(atob(credential.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join('')));
+      const db = load(); const email = (p.email || '').toLowerCase();
+      if (!email) throw new Error('Google n’a pas transmis de courriel.');
+      let u = db.users.find(x => x.courriel === email);
+      if (!u) { u = { id: uid('u'), prenom: p.given_name || '', nom: p.family_name || '', courriel: email, telephone: '', ville: '', profil: '', fournisseur: 'google', createdAt: now(), cartes: [] }; db.users.push(u); track('compte_cree', { fournisseur: 'google' }); }
+      db.session = u.id; save(db); track('connexion', { fournisseur: 'google' }); return u;
+    },
+
     FORFAITS: { '15': '15 jours — Les premiers instants', '30': '30 jours — Retrouver son équilibre', '60': '60 jours — S’installer dans sa nouvelle vie', 'libre': 'Montant libre' },
     SERVICES: ['Entretien léger et rangement de la maison', 'Préparation des repas', 'Assistance dans les soins quotidiens du nouveau-né', 'Accompagnement nocturne', 'Organisation du quotidien familial', 'Présence humaine et soutien postnatal']
   };
@@ -133,6 +158,7 @@
     document.querySelectorAll('.nav .links a').forEach(a => { if (a.getAttribute('href').split('#')[0] === page && !a.getAttribute('href').includes('#')) a.classList.add('on'); });
     const burger = document.querySelector('.nav .burger');
     if (burger) burger.addEventListener('click', () => document.querySelector('.nav').classList.toggle('open'));
+    document.querySelectorAll('[data-prix]').forEach(el => el.textContent = D.prix(el.dataset.prix));
     track('page_vue', { page });
   });
 })();

@@ -37,6 +37,19 @@
   <div class="wrap">
     <div class="center narrow">
       <p class="lead">Un baby shower, une naissance, un départ en congé de maternité, un cadeau familial ou collectif. DAYA s’offre à toutes les occasions où l’on veut dire : <em>« repose-toi, on s’occupe du reste »</em>.</p>
+    </div>
+
+    <!-- ===== PORTE D’ACCÈS (compte requis) ===== -->
+    <div id="porte" class="card hidden" style="max-width:520px;margin:34px auto 0;text-align:center">
+      <h3>Créez votre compte pour offrir DAYA</h3>
+      <p class="muted" style="margin:8px 0 20px">Les forfaits, leurs tarifs, la carte-cadeau et la cagnotte sont réservés aux membres. C’est gratuit et sans engagement.</p>
+      <div id="g-porte" style="display:flex;justify-content:center;margin-bottom:14px"></div>
+      <a class="btn btn-dark" href="inscription.html?suite=offrir.html">Créer un compte <span class="ic">→</span></a>
+      <p class="small muted" style="margin:16px 0 0">Déjà membre ? <a href="connexion.html?suite=offrir.html" style="text-decoration:underline">Se connecter</a></p>
+    </div>
+
+    <div id="membre" class="hidden">
+    <div class="center">
       <div class="tabs mt" role="tablist">
         <button class="on" data-tab="seul">Offrir seul</button>
         <button data-tab="ensemble">Offrir ensemble</button>
@@ -58,9 +71,9 @@
           <div>
             <div class="small" style="font-weight:500;margin-bottom:8px">Forfait</div>
             <div class="opts">
-              <label class="opt"><input type="radio" name="forfait" value="15" required><b>15 jours</b><small>Les premiers instants</small></label>
-              <label class="opt"><input type="radio" name="forfait" value="30"><b>30 jours</b><small>Retrouver son équilibre</small></label>
-              <label class="opt"><input type="radio" name="forfait" value="60"><b>60 jours</b><small>S’installer dans sa nouvelle vie</small></label>
+              <label class="opt"><input type="radio" name="forfait" value="15" required><b>15 jours</b><small>Les premiers instants</small><small class="prix" data-prix="15"></small></label>
+              <label class="opt"><input type="radio" name="forfait" value="30"><b>30 jours</b><small>Retrouver son équilibre</small><small class="prix" data-prix="30"></small></label>
+              <label class="opt"><input type="radio" name="forfait" value="60"><b>60 jours</b><small>S’installer dans sa nouvelle vie</small><small class="prix" data-prix="60"></small></label>
             </div>
             <label class="choice" style="margin-top:10px"><input type="radio" name="forfait" value="libre"><span><b>Un montant libre</b><small>Les parents composent eux-mêmes leur accompagnement.</small></span></label>
           </div>
@@ -104,13 +117,13 @@
           <div>
             <div class="small" style="font-weight:500;margin-bottom:8px">Forfait visé ou objectif financier</div>
             <div class="opts">
-              <label class="opt"><input type="radio" name="forfait" value="15" required><b>15 jours</b><small>Les premiers instants</small></label>
-              <label class="opt"><input type="radio" name="forfait" value="30"><b>30 jours</b><small>Retrouver son équilibre</small></label>
-              <label class="opt"><input type="radio" name="forfait" value="60"><b>60 jours</b><small>S’installer dans sa nouvelle vie</small></label>
+              <label class="opt"><input type="radio" name="forfait" value="15" required><b>15 jours</b><small>Les premiers instants</small><small class="prix" data-prix="15"></small></label>
+              <label class="opt"><input type="radio" name="forfait" value="30"><b>30 jours</b><small>Retrouver son équilibre</small><small class="prix" data-prix="30"></small></label>
+              <label class="opt"><input type="radio" name="forfait" value="60"><b>60 jours</b><small>S’installer dans sa nouvelle vie</small><small class="prix" data-prix="60"></small></label>
             </div>
             <label class="choice" style="margin-top:10px"><input type="radio" name="forfait" value="libre"><span><b>Un objectif en dollars</b><small>Les parents composent leur accompagnement avec le montant réuni.</small></span></label>
           </div>
-          <label id="objectif-wrap">Objectif ($ CA)<input type="number" name="objectif" min="50" step="10" placeholder="ex. 1 500"><span class="hint">Pour un forfait, indiquez le montant que vous souhaitez réunir. Les tarifs officiels vous seront communiqués à l’ouverture.</span></label>
+          <label id="objectif-wrap">Objectif ($ CA)<input type="number" name="objectif" min="50" step="10" placeholder="ex. 1 500"><span class="hint">Pour un forfait, l’objectif est prérempli avec son tarif ; vous pouvez l’ajuster.</span></label>
           <label>Photo <span class="hint">(facultatif, JPG ou PNG)</span><input type="file" name="photoFile" accept="image/*"></label>
           <label>Message aux parents<textarea name="message" placeholder="Ce que vous voulez leur dire, de la part de tous…" required></textarea></label>
           <div class="row">
@@ -123,6 +136,7 @@
         </form>
       </div>
     </div>
+    </div><!-- /membre -->
   </div>
 </section>
 
@@ -142,6 +156,8 @@
 <script>
 (() => {
   const $ = s => document.querySelector(s);
+  /* Accès réservé aux membres */
+  if (DAYA.user()) { $('#membre').classList.remove('hidden'); } else { $('#porte').classList.remove('hidden'); DAYA.googleButton($('#g-porte'), 'offrir.html' + location.hash); }
   /* Onglets */
   function show(id) {
     document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === id));
@@ -169,7 +185,7 @@
 
   /* Offrir ensemble */
   const fe = $('#form-ensemble');
-  fe.addEventListener('change', () => { const f = DAYA.form(fe); $('#objectif-wrap input').required = true; });
+  fe.addEventListener('change', e => { const f = DAYA.form(fe); $('#objectif-wrap input').required = true; if (e.target.name === 'forfait' && DAYA.PRIX[f.forfait] != null) fe.objectif.value = DAYA.PRIX[f.forfait]; });
   fe.addEventListener('submit', async e => {
     e.preventDefault();
     const f = DAYA.form(fe);

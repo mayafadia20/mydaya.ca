@@ -27,6 +27,8 @@
   <div class="wrap narrow">
     <div class="center"><span class="chip">Se connecter</span><h1 style="font-size:clamp(2rem,4.5vw,3.2rem)">Bon retour parmi nous.</h1></div>
     <form id="form-l" class="card mt" style="max-width:480px;margin:28px auto 0">
+      <div id="g-btn" style="display:flex;justify-content:center"></div>
+      <div class="ou"><span>ou</span></div>
       <label>Courriel<input type="email" name="courriel" required autocomplete="email"></label>
       <label>Mot de passe<input type="password" name="motdepasse" required autocomplete="current-password"></label>
       <button class="btn btn-dark" type="submit">Se connecter <span class="ic">→</span></button>
@@ -52,6 +54,7 @@
 <script>
   const fl = document.getElementById('form-l');
   fl.addEventListener('submit', async e => { e.preventDefault(); const f = DAYA.form(fl); try { await DAYA.login(f.courriel, f.motdepasse); location.href = DAYA.param('suite') || 'espace.html'; } catch (err) { document.getElementById('l-out').innerHTML = '<div class="notice err">' + DAYA.esc(err.message) + '</div>'; } });
+  DAYA.googleButton(document.getElementById('g-btn'), DAYA.param('suite') || 'espace.html');
 </script>
 </body>
 </html>

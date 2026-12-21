@@ -32,6 +32,8 @@
       <img class="mt" src="https://images.unsplash.com/photo-1535571393765-ea44927160be?w=900&h=700&fit=crop&q=70&auto=format" alt="Une mère regarde son nouveau-né" style="border-radius:18px;height:320px;width:100%;object-fit:cover">
     </div>
     <form id="form-s" class="card">
+      <div id="g-btn" style="display:flex;justify-content:center"></div>
+      <div class="ou"><span>ou</span></div>
       <div class="row"><label>Prénom<input name="prenom" required autocomplete="given-name"></label><label>Nom<input name="nom" required autocomplete="family-name"></label></div>
       <label>Courriel<input type="email" name="courriel" required autocomplete="email"></label>
       <label>Mot de passe<input type="password" name="motdepasse" minlength="8" required autocomplete="new-password"><span class="hint">8 caractères minimum</span></label>
@@ -68,6 +70,7 @@
 <script>
   const fsg = document.getElementById('form-s');
   fsg.addEventListener('submit', async e => { e.preventDefault(); const f = DAYA.form(fsg); try { await DAYA.signup(f); location.href = DAYA.param('suite') || 'espace.html'; } catch (err) { document.getElementById('s-out').innerHTML = '<div class="notice err">' + DAYA.esc(err.message) + '</div>'; } });
+  DAYA.googleButton(document.getElementById('g-btn'), DAYA.param('suite') || 'espace.html');
 </script>
 </body>
 </html>
