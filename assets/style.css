@@ -83,6 +83,13 @@ section.tight{padding-top:clamp(32px,4vw,56px)}
   .nav .burger{display:inline-grid}
 }
 
+/* Sections ancrées depuis le menu : une seule à l’écran à la fois */
+#mission,#services{scroll-margin-top:84px}
+@media (min-width:861px){
+  #mission,#services{min-height:calc(100vh - 84px);display:flex;align-items:center;padding:40px 0}
+  #mission>.wrap,#services>.wrap{width:100%}
+}
+
 /* Hero */
 .hero{padding:6px 0 0}
 .hero .frame{position:relative;border-radius:var(--radius);overflow:hidden;min-height:min(78vh,720px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff;padding:clamp(40px,8vw,90px) 24px}
