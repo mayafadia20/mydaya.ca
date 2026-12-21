@@ -141,6 +141,10 @@ section.tight{padding-top:clamp(32px,4vw,56px)}
 .band .mini{display:flex;gap:10px}
 .band .mini img{width:84px;height:84px;border-radius:14px;object-fit:cover;border:2px solid rgba(255,255,255,.6)}
 
+/* Comment ça fonctionne */
+.how .n{font-family:var(--serif);font-size:1.6rem;color:var(--sage-deep);line-height:1;margin-bottom:12px}
+.how h4{margin-bottom:8px}
+
 /* Occasions */
 .tags{display:flex;flex-wrap:wrap;gap:8px}
 .tags span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:.9rem}
