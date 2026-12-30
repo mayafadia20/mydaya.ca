@@ -76,7 +76,7 @@
         </div>
       </div>
       <label>Disponibilités<select name="disponibilites"><option value="">Choisir…</option><option>Temps plein</option><option>Temps partiel</option><option>Quelques jours par semaine</option><option>Nuits seulement</option><option>Fins de semaine</option></select></label>
-      <label>Votre expérience<textarea name="experience" placeholder="Parlez-nous de vous : parcours, formations, ce qui vous attire dans ce métier…"></textarea></label>
+      <label>Votre CV ou un document de présentation <span class="hint">(PDF ou PNG, 2,5 Mo max.)</span><input type="file" name="document" accept=".pdf,.png,application/pdf,image/png"></label>
       <button class="btn btn-dark" type="submit">Envoyer ma candidature <span class="ic">→</span></button>
       <div id="c-out"></div>
     </form>
@@ -98,7 +98,14 @@
 <script src="assets/daya.js"></script>
 <script>
   const fc = document.getElementById('form-c');
-  fc.addEventListener('submit', e => { e.preventDefault(); const f = DAYA.form(fc); DAYA.apply(f); document.getElementById('c-out').innerHTML = '<div class="notice ok">Merci ' + DAYA.esc(f.prenom) + '. Votre candidature est bien reçue. Nous vous écrirons à ' + DAYA.esc(f.courriel) + ' pour faire connaissance.</div>'; fc.querySelector('button[type=submit]').disabled = true; });
+  fc.addEventListener('submit', async e => {
+    e.preventDefault(); const f = DAYA.form(fc); const file = fc.document.files[0]; delete f.document;
+    if (file) {
+      if (file.size > 2.5 * 1024 * 1024) { document.getElementById('c-out').innerHTML = '<div class="notice err">Le document dépasse 2,5 Mo. Choisissez un fichier plus léger.</div>'; return; }
+      f.documentNom = file.name; f.documentType = file.type; f.documentTaille = file.size;
+      f.documentData = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.onerror = () => r(null); fr.readAsDataURL(file); });
+    }
+    DAYA.apply(f); document.getElementById('c-out').innerHTML = '<div class="notice ok">Merci ' + DAYA.esc(f.prenom) + '. Votre candidature est bien reçue. Nous vous écrirons à ' + DAYA.esc(f.courriel) + ' pour faire connaissance.</div>'; fc.querySelector('button[type=submit]').disabled = true; });
 </script>
 </body>
 </html>
