@@ -6,7 +6,7 @@
 <title>Mon espace — DAYA</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/style.css?v=20270101b">
+<link rel="stylesheet" href="assets/style.css?v=20270101c">
 </head>
 <body>
 <header class="nav">
@@ -39,9 +39,50 @@
         <h2 style="margin-bottom:22px">Un accompagnement à votre rythme.</h2>
         <div class="grid3" id="forfaits-grid"></div>
 
-        <!-- Facturation : apparaît quand un forfait est choisi -->
-        <div id="facturation" class="hidden mt">
-          <form id="form-fact" class="card">
+        <!-- Parcours : apparaît quand un forfait est choisi -->
+        <div id="parcours" class="hidden mt">
+          <div class="etapes">
+            <span class="etape on"><i>1</i> Forfait</span>
+            <span class="etape" id="et2"><i>2</i> Montant et façon d’offrir</span>
+            <span class="etape" id="et3"><i>3</i> Facturation</span>
+          </div>
+
+          <div class="card recap">
+            <img id="recap-photo" src="" alt="">
+            <div>
+              <div class="small muted">Votre choix</div>
+              <h3 id="recap-nom" style="margin:2px 0"></h3>
+              <div class="muted" id="recap-duree"></div>
+            </div>
+            <div class="recap-montant">
+              <div class="small muted">Montant</div>
+              <div id="recap-prix"></div>
+            </div>
+          </div>
+
+          <div class="mt">
+            <h3 style="margin-bottom:14px">Comment souhaitez-vous l’offrir ?</h3>
+            <div class="grid2 modes">
+              <button type="button" class="card mode-card" data-mode="carte">
+                <span class="mode-ic">🎁</span>
+                <b>En carte-cadeau</b>
+                <span class="muted small">Vous réglez le forfait et les parents reçoivent leur carte DAYA, avec votre message et votre photo.</span>
+              </button>
+              <button type="button" class="card mode-card" data-mode="cagnotte">
+                <span class="mode-ic">🤍</span>
+                <b>En cagnotte</b>
+                <span class="muted small">Vous lancez la cagnotte, vos proches contribuent librement, et le montant réuni devient la carte DAYA des parents.</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="suite-cagnotte" class="card cream hidden mt">
+            <h3>Votre cagnotte pour ce forfait</h3>
+            <p class="muted" style="margin:6px 0 16px">Donnez-lui un nom, ajoutez une photo et un message pour les parents, puis partagez le lien. L’objectif sera prérempli avec le montant du forfait.</p>
+            <a id="lien-cagnotte" class="btn btn-dark" href="offrir.html#ensemble">Créer ma cagnotte <span class="ic">→</span></a>
+          </div>
+
+          <form id="form-fact" class="card hidden mt">
             <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline">
               <h3>Informations de facturation</h3>
               <span class="pill" id="fact-forfait"></span>
@@ -103,7 +144,7 @@
     <p class="small center" style="margin-top:36px">© 2026 DAYA · mydaya.ca · Tous droits réservés</p>
   </div>
 </footer>
-<script src="assets/daya.js?v=20270101b"></script>
+<script src="assets/daya.js?v=20270101c"></script>
 <script>
 (() => {
   const u = DAYA.requireUser(); if (!u) return;
@@ -140,21 +181,38 @@
     document.querySelectorAll('[data-details]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openDetails(a.dataset.details); }));
   }
 
-  /* Facturation */
-  const factBox = $('#facturation'), ffact = $('#form-fact');
+  /* Parcours : montant, façon d’offrir, facturation */
+  const parcours = $('#parcours'), ffact = $('#form-fact'), suiteCag = $('#suite-cagnotte');
+  let mode = null;
   function showFacturation() {
-    if (!choisi) { factBox.classList.add('hidden'); return; }
-    const f = DAYA.FICHES[choisi]; $('#fact-forfait').textContent = f.nom + ' · ' + f.duree;
-    const user = DAYA.user(), prev = DAYA.facturation() || {};
-    ['prenom', 'nom', 'courriel', 'telephone', 'ville'].forEach(k => { if (!ffact[k].value) ffact[k].value = prev[k] || user[k] || ''; });
-    ['adresse', 'adresse2', 'codePostal', 'province', 'pays'].forEach(k => { if (prev[k]) ffact[k].value = prev[k]; });
-    $('#fact-out').innerHTML = '';
-    factBox.classList.remove('hidden'); factBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!choisi) { parcours.classList.add('hidden'); mode = null; return; }
+    const f = DAYA.FICHES[choisi];
+    $('#recap-photo').src = f.photo; $('#recap-nom').textContent = f.nom; $('#recap-duree').textContent = f.duree + ' d’accompagnement à domicile';
+    $('#recap-prix').textContent = DAYA.prix(choisi) || 'Tarif à confirmer';
+    $('#fact-forfait').textContent = f.nom + ' · ' + f.duree;
+    $('#lien-cagnotte').href = 'offrir.html?forfait=' + choisi + '#ensemble';
+    mode = null; renderMode();
+    parcours.classList.remove('hidden'); parcours.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+  function renderMode() {
+    document.querySelectorAll('.mode-card').forEach(c => c.classList.toggle('on', c.dataset.mode === mode));
+    $('#et2').classList.toggle('on', !!choisi); $('#et3').classList.toggle('on', mode === 'carte');
+    suiteCag.classList.toggle('hidden', mode !== 'cagnotte');
+    ffact.classList.toggle('hidden', mode !== 'carte');
+    if (mode === 'carte') {
+      const user = DAYA.user(), prev = DAYA.facturation() || {};
+      ['prenom', 'nom', 'courriel', 'telephone', 'ville'].forEach(k => { if (!ffact[k].value) ffact[k].value = prev[k] || user[k] || ''; });
+      ['adresse', 'adresse2', 'codePostal', 'province', 'pays'].forEach(k => { if (prev[k]) ffact[k].value = prev[k]; });
+      $('#fact-out').innerHTML = '';
+    }
+    const cible = mode === 'carte' ? ffact : mode === 'cagnotte' ? suiteCag : null;
+    if (cible) setTimeout(() => cible.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+  }
+  document.querySelectorAll('.mode-card').forEach(c => c.addEventListener('click', () => { mode = c.dataset.mode; DAYA.track('mode_offre', { forfait: choisi, mode }); renderMode(); }));
   ffact.addEventListener('submit', e => {
     e.preventDefault(); const f = DAYA.form(ffact);
-    DAYA.commande({ forfait: choisi, facturation: f });
-    $('#fact-out').innerHTML = '<div class="notice ok">Vos informations sont enregistrées pour le forfait ' + DAYA.esc(DAYA.FICHES[choisi].nom) + '. Le paiement sécurisé vous sera proposé à l’ouverture des services.</div>';
+    DAYA.commande({ forfait: choisi, mode: 'carte-cadeau', facturation: f });
+    $('#fact-out').innerHTML = '<div class="notice ok">Vos informations sont enregistrées pour la carte-cadeau ' + DAYA.esc(DAYA.FICHES[choisi].nom) + '. Le paiement sécurisé vous sera proposé à l’ouverture des services.</div>';
   });
 
   /* Fenêtre « Plus de détails » */
