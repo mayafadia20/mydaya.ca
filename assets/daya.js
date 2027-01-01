@@ -113,8 +113,8 @@
     form(el) { const o = {}; new FormData(el).forEach((v, k) => { if (k.endsWith('[]')) { (o[k.slice(0, -2)] = o[k.slice(0, -2)] || []).push(v); } else o[k] = v; }); return o; },
     param(k) { return new URLSearchParams(location.search).get(k); },
     /* Tarifs des forfaits ($ CA). null = pas encore communiqué. */
-    PRIX: { '15': null, '30': null, '60': null },
-    prix(k) { const v = D.PRIX[k]; return v == null ? 'Tarif à venir' : D.money(v); },
+    PRIX: { '15': null, '30': null, '45': null },
+    prix(k) { const v = D.PRIX[k]; return v == null ? '' : D.money(v); },
 
     /* ---- connexion Google (Google Identity Services) ---- */
     GOOGLE_CLIENT_ID: '',
@@ -136,7 +136,8 @@
       db.session = u.id; save(db); track('connexion', { fournisseur: 'google' }); return u;
     },
 
-    FORFAITS: { '15': '15 jours — Les premiers instants', '30': '30 jours — Retrouver son équilibre', '60': '60 jours — S’installer dans sa nouvelle vie', 'libre': 'Montant libre' },
+    FORFAITS: { '15': 'DAYA Essentiel — 15 jours', '30': 'DAYA Signature — 30 jours', '45': 'DAYA Sérénité — 45 jours', 'libre': 'Montant libre' },
+    FICHES: { '15': { nom: 'DAYA Essentiel', duree: '15 jours', sous: 'Les premiers instants', desc: 'Le retour à la maison, en douceur.' }, '30': { nom: 'DAYA Signature', duree: '30 jours', sous: 'Retrouver son équilibre', desc: 'Un mois pour récupérer, dormir, manger.' }, '45': { nom: 'DAYA Sérénité', duree: '45 jours', sous: 'S’installer dans sa nouvelle vie', desc: 'Six semaines pour bâtir un quotidien serein.' } },
     SERVICES: ['Entretien léger et rangement de la maison', 'Préparation des repas', 'Assistance dans les soins quotidiens du nouveau-né', 'Accompagnement nocturne', 'Organisation du quotidien familial', 'Présence humaine et soutien postnatal']
   };
   window.DAYA = D;

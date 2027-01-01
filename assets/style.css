@@ -216,6 +216,12 @@ textarea{min-height:110px;resize:vertical}
 .tabs button.on{background:var(--ink);color:#fff}
 .hidden{display:none !important}
 
+/* Fenêtre modale */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(42,40,37,.45);display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-box{position:relative;width:min(560px,100%);max-height:90vh;overflow:auto;padding:30px}
+.modal-close{position:absolute;top:14px;right:14px}
+.opt .prix:empty{display:none}
+
 /* Progress */
 .progress{height:10px;background:var(--cream);border-radius:999px;overflow:hidden;border:1px solid var(--beige)}
 .progress i{display:block;height:100%;background:var(--sage-deep);border-radius:999px;transition:width .4s}

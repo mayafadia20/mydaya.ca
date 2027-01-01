@@ -40,10 +40,6 @@
         <h2>Un accompagnement à votre rythme.</h2>
         <p class="lead">Trois durées, un accompagnement composé selon vos besoins.</p>
         <div class="grid3" id="forfaits-grid"></div>
-        <div class="grid2 mt">
-          <div class="card"><h3>Offrir une carte-cadeau</h3><p class="muted">Un forfait ou un montant partiel, avec votre message et votre photo.</p><a class="btn btn-dark btn-sm" href="offrir.html#seul">Offrir seul <span class="ic">→</span></a></div>
-          <div class="card dark"><h3>Créer une cagnotte</h3><p class="muted">Réunissez vos proches autour d’un seul cadeau.</p><a class="btn btn-light btn-sm" href="offrir.html#ensemble">Offrir ensemble <span class="ic">→</span></a></div>
-        </div>
       </div>
 
       <!-- Cartes-cadeaux -->
@@ -71,6 +67,13 @@
     </main>
   </div>
 </section>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-box card">
+    <button class="sq modal-close" aria-label="Fermer">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
 
 <footer>
   <div class="wrap">
@@ -106,20 +109,31 @@
   window.addEventListener('hashchange', go);
 
   /* Forfaits */
-  const FOR = [['15', 'Les premiers instants', 'Le retour à la maison, en douceur.'], ['30', 'Retrouver son équilibre', 'Un mois pour récupérer, dormir, manger.'], ['60', 'S’installer dans sa nouvelle vie', 'Deux mois pour bâtir un quotidien serein.']];
   function renderForfaits() {
     const i = DAYA.interest() || {};
-    $('#forfaits-grid').innerHTML = FOR.map(([k, t, d], idx) => `
+    $('#forfaits-grid').innerHTML = Object.entries(DAYA.FICHES).map(([k, f], idx) => `
       <div class="card ${i.forfait === k ? 'dark' : ''}">
         <div class="small muted">0${idx + 1}/03</div>
-        <h3 style="margin:8px 0 4px">${k} jours</h3>
-        <div style="font-family:var(--serif);font-size:1.1rem">${t}</div>
-        <p class="muted small" style="margin:10px 0 14px">${d}</p>
-        <div style="font-family:var(--serif);font-size:1.7rem;margin-bottom:14px">${DAYA.prix(k)}</div>
-        <button class="btn ${i.forfait === k ? 'btn-light' : 'btn-dark'} btn-sm" data-forfait="${k}">${i.forfait === k ? 'Forfait retenu ✓' : 'Ce forfait m’intéresse'}</button>
+        <h3 style="margin:8px 0 4px">${f.nom}</h3>
+        <div style="font-family:var(--serif);font-size:1.1rem">${f.duree} · ${f.sous}</div>
+        <p class="muted small" style="margin:10px 0 14px">${f.desc}</p>
+        ${DAYA.prix(k) ? `<div style="font-family:var(--serif);font-size:1.7rem;margin-bottom:10px">${DAYA.prix(k)}</div>` : ''}
+        <a href="#" class="details" data-details="${k}" style="display:inline-block;text-decoration:underline;font-size:.9rem;margin-bottom:14px">Plus de détails</a><br>
+        <button class="btn ${i.forfait === k ? 'btn-light' : 'btn-dark'} btn-sm" data-forfait="${k}">${i.forfait === k ? 'Forfait choisi ✓' : 'Choisir ce forfait'}</button>
       </div>`).join('');
     document.querySelectorAll('[data-forfait]').forEach(b => b.addEventListener('click', () => { DAYA.saveInterest({ forfait: b.dataset.forfait }); refresh(); }));
+    document.querySelectorAll('[data-details]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openDetails(a.dataset.details); }));
   }
+
+  /* Fenêtre « Plus de détails » */
+  const modal = $('#modal');
+  function openDetails(k) {
+    const f = DAYA.FICHES[k];
+    $('#modal-body').innerHTML = `<span class="chip">${f.duree}</span><h3 style="font-size:1.7rem">${f.nom}</h3><p class="muted" style="margin-top:6px">${f.sous}. ${f.desc}</p><div class="notice">La fiche détaillée de ce forfait sera publiée prochainement.</div>`;
+    modal.classList.remove('hidden'); DAYA.track('forfait_details', { forfait: k });
+  }
+  modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('.modal-close')) modal.classList.add('hidden'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.add('hidden'); });
 
   /* Cartes */
   const fact = $('#form-act');
