@@ -6,7 +6,7 @@
 <title>Nous contacter — DAYA</title>
 <meta name="description" content="Une question sur DAYA, nos services ou les cartes-cadeaux ? Écrivez-nous.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/style.css?v=20270101">
+<link rel="stylesheet" href="assets/style.css?v=20270101b">
 </head>
 <body>
 <header class="nav">
@@ -52,7 +52,7 @@
     <p class="small center" style="margin-top:36px">© 2026 DAYA · mydaya.ca · Tous droits réservés</p>
   </div>
 </footer>
-<script src="assets/daya.js?v=20270101"></script>
+<script src="assets/daya.js?v=20270101b"></script>
 <script>
   const fct = document.getElementById('form-ct');
   fct.addEventListener('submit', e => { e.preventDefault(); const f = DAYA.form(fct); DAYA.contact(f); document.getElementById('ct-out').innerHTML = '<div class="notice ok">Merci ' + DAYA.esc(f.prenom) + '. Votre message est bien reçu. Nous vous répondrons à ' + DAYA.esc(f.courriel) + '.</div>'; fct.querySelector('button[type=submit]').disabled = true; });

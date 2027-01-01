@@ -6,7 +6,7 @@
 <title>Mon espace — DAYA</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/style.css?v=20270101">
+<link rel="stylesheet" href="assets/style.css?v=20270101b">
 </head>
 <body>
 <header class="nav">
@@ -38,6 +38,24 @@
       <div class="panel" id="p-forfaits">
         <h2 style="margin-bottom:22px">Un accompagnement à votre rythme.</h2>
         <div class="grid3" id="forfaits-grid"></div>
+
+        <!-- Facturation : apparaît quand un forfait est choisi -->
+        <div id="facturation" class="hidden mt">
+          <form id="form-fact" class="card">
+            <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline">
+              <h3>Informations de facturation</h3>
+              <span class="pill" id="fact-forfait"></span>
+            </div>
+            <div class="row"><label>Prénom<input name="prenom" required autocomplete="given-name"></label><label>Nom<input name="nom" required autocomplete="family-name"></label></div>
+            <div class="row"><label>Courriel<input type="email" name="courriel" required autocomplete="email"></label><label>Téléphone<input type="tel" name="telephone" required autocomplete="tel"></label></div>
+            <label>Adresse<input name="adresse" required autocomplete="address-line1" placeholder="Numéro et rue"></label>
+            <label>Appartement, suite <span class="hint">(facultatif)</span><input name="adresse2" autocomplete="address-line2"></label>
+            <div class="row"><label>Ville<input name="ville" required autocomplete="address-level2"></label><label>Code postal<input name="codePostal" required autocomplete="postal-code" placeholder="H2X 1Y4"></label></div>
+            <div class="row"><label>Province<select name="province" autocomplete="address-level1"><option>Québec</option><option>Ontario</option><option>Nouveau-Brunswick</option><option>Autre</option></select></label><label>Pays<input name="pays" value="Canada" autocomplete="country-name"></label></div>
+            <button class="btn btn-dark" type="submit">Continuer <span class="ic">→</span></button>
+            <div id="fact-out"></div>
+          </form>
+        </div>
       </div>
 
       <!-- Cartes-cadeaux -->
@@ -85,7 +103,7 @@
     <p class="small center" style="margin-top:36px">© 2026 DAYA · mydaya.ca · Tous droits réservés</p>
   </div>
 </footer>
-<script src="assets/daya.js?v=20270101"></script>
+<script src="assets/daya.js?v=20270101b"></script>
 <script>
 (() => {
   const u = DAYA.requireUser(); if (!u) return;
@@ -118,9 +136,26 @@
         <a href="#" class="details" data-details="${k}" style="display:inline-block;text-decoration:underline;font-size:.9rem;margin-bottom:14px">Plus de détails</a><br>
         <button class="btn ${choisi === k ? 'btn-light' : 'btn-dark'} btn-sm" data-forfait="${k}">${choisi === k ? 'Forfait choisi ✓' : 'Choisir ce forfait'}</button>
       </div>`).join('');
-    document.querySelectorAll('[data-forfait]').forEach(b => b.addEventListener('click', () => { choisi = choisi === b.dataset.forfait ? null : b.dataset.forfait; DAYA.saveInterest({ forfait: choisi }); renderForfaits(); }));
+    document.querySelectorAll('[data-forfait]').forEach(b => b.addEventListener('click', () => { choisi = choisi === b.dataset.forfait ? null : b.dataset.forfait; DAYA.saveInterest({ forfait: choisi }); renderForfaits(); showFacturation(); }));
     document.querySelectorAll('[data-details]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openDetails(a.dataset.details); }));
   }
+
+  /* Facturation */
+  const factBox = $('#facturation'), ffact = $('#form-fact');
+  function showFacturation() {
+    if (!choisi) { factBox.classList.add('hidden'); return; }
+    const f = DAYA.FICHES[choisi]; $('#fact-forfait').textContent = f.nom + ' · ' + f.duree;
+    const user = DAYA.user(), prev = DAYA.facturation() || {};
+    ['prenom', 'nom', 'courriel', 'telephone', 'ville'].forEach(k => { if (!ffact[k].value) ffact[k].value = prev[k] || user[k] || ''; });
+    ['adresse', 'adresse2', 'codePostal', 'province', 'pays'].forEach(k => { if (prev[k]) ffact[k].value = prev[k]; });
+    $('#fact-out').innerHTML = '';
+    factBox.classList.remove('hidden'); factBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  ffact.addEventListener('submit', e => {
+    e.preventDefault(); const f = DAYA.form(ffact);
+    DAYA.commande({ forfait: choisi, facturation: f });
+    $('#fact-out').innerHTML = '<div class="notice ok">Vos informations sont enregistrées pour le forfait ' + DAYA.esc(DAYA.FICHES[choisi].nom) + '. Le paiement sécurisé vous sera proposé à l’ouverture des services.</div>';
+  });
 
   /* Fenêtre « Plus de détails » */
   const modal = $('#modal');
