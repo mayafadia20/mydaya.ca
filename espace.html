@@ -6,7 +6,7 @@
 <title>Mon espace — DAYA</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=20270101">
 </head>
 <body>
 <header class="nav">
@@ -36,9 +36,7 @@
     <main>
       <!-- Forfaits -->
       <div class="panel" id="p-forfaits">
-        <span class="chip">Forfaits et tarifs</span>
-        <h2>Un accompagnement à votre rythme.</h2>
-        <p class="lead">Trois durées, un accompagnement composé selon vos besoins.</p>
+        <h2 style="margin-bottom:22px">Un accompagnement à votre rythme.</h2>
         <div class="grid3" id="forfaits-grid"></div>
       </div>
 
@@ -87,7 +85,7 @@
     <p class="small center" style="margin-top:36px">© 2026 DAYA · mydaya.ca · Tous droits réservés</p>
   </div>
 </footer>
-<script src="assets/daya.js"></script>
+<script src="assets/daya.js?v=20270101"></script>
 <script>
 (() => {
   const u = DAYA.requireUser(); if (!u) return;
@@ -114,8 +112,7 @@
     $('#forfaits-grid').innerHTML = Object.entries(DAYA.FICHES).map(([k, f], idx) => `
       <div class="card forfait ${choisi === k ? 'dark' : ''}">
         <img src="${f.photo}" alt="">
-        <div class="small muted">0${idx + 1}/03</div>
-        <h3 style="margin:8px 0 2px">${f.nom}</h3>
+        <h3 style="margin:0 0 2px">${f.nom}</h3>
         <div style="font-family:var(--serif);font-size:1.1rem;margin-bottom:14px">${f.duree}</div>
         ${DAYA.prix(k) ? `<div style="font-family:var(--serif);font-size:1.7rem;margin-bottom:10px">${DAYA.prix(k)}</div>` : ''}
         <a href="#" class="details" data-details="${k}" style="display:inline-block;text-decoration:underline;font-size:.9rem;margin-bottom:14px">Plus de détails</a><br>
