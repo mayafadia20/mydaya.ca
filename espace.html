@@ -108,20 +108,20 @@
   }
   window.addEventListener('hashchange', go);
 
-  /* Forfaits */
+  /* Forfaits : aucun choisi à l’ouverture de la page */
+  let choisi = null;
   function renderForfaits() {
-    const i = DAYA.interest() || {};
     $('#forfaits-grid').innerHTML = Object.entries(DAYA.FICHES).map(([k, f], idx) => `
-      <div class="card ${i.forfait === k ? 'dark' : ''}">
+      <div class="card forfait ${choisi === k ? 'dark' : ''}">
+        <img src="${f.photo}" alt="">
         <div class="small muted">0${idx + 1}/03</div>
-        <h3 style="margin:8px 0 4px">${f.nom}</h3>
-        <div style="font-family:var(--serif);font-size:1.1rem">${f.duree} · ${f.sous}</div>
-        <p class="muted small" style="margin:10px 0 14px">${f.desc}</p>
+        <h3 style="margin:8px 0 2px">${f.nom}</h3>
+        <div style="font-family:var(--serif);font-size:1.1rem;margin-bottom:14px">${f.duree}</div>
         ${DAYA.prix(k) ? `<div style="font-family:var(--serif);font-size:1.7rem;margin-bottom:10px">${DAYA.prix(k)}</div>` : ''}
         <a href="#" class="details" data-details="${k}" style="display:inline-block;text-decoration:underline;font-size:.9rem;margin-bottom:14px">Plus de détails</a><br>
-        <button class="btn ${i.forfait === k ? 'btn-light' : 'btn-dark'} btn-sm" data-forfait="${k}">${i.forfait === k ? 'Forfait choisi ✓' : 'Choisir ce forfait'}</button>
+        <button class="btn ${choisi === k ? 'btn-light' : 'btn-dark'} btn-sm" data-forfait="${k}">${choisi === k ? 'Forfait choisi ✓' : 'Choisir ce forfait'}</button>
       </div>`).join('');
-    document.querySelectorAll('[data-forfait]').forEach(b => b.addEventListener('click', () => { DAYA.saveInterest({ forfait: b.dataset.forfait }); refresh(); }));
+    document.querySelectorAll('[data-forfait]').forEach(b => b.addEventListener('click', () => { choisi = b.dataset.forfait; DAYA.saveInterest({ forfait: choisi }); renderForfaits(); }));
     document.querySelectorAll('[data-details]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openDetails(a.dataset.details); }));
   }
 
@@ -129,7 +129,7 @@
   const modal = $('#modal');
   function openDetails(k) {
     const f = DAYA.FICHES[k];
-    $('#modal-body').innerHTML = `<span class="chip">${f.duree}</span><h3 style="font-size:1.7rem">${f.nom}</h3><p class="muted" style="margin-top:6px">${f.sous}. ${f.desc}</p><div class="notice">La fiche détaillée de ce forfait sera publiée prochainement.</div>`;
+    $('#modal-body').innerHTML = `<img src="${f.photo}" alt="" style="border-radius:14px;height:200px;width:100%;object-fit:cover;margin-bottom:18px"><span class="chip">${f.duree}</span><h3 style="font-size:1.7rem">${f.nom}</h3><div class="notice mt">La fiche détaillée de ce forfait sera publiée prochainement.</div>`;
     modal.classList.remove('hidden'); DAYA.track('forfait_details', { forfait: k });
   }
   modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('.modal-close')) modal.classList.add('hidden'); });

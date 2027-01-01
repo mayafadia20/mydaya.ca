@@ -137,7 +137,7 @@
     },
 
     FORFAITS: { '15': 'DAYA Essentiel — 15 jours', '30': 'DAYA Signature — 30 jours', '45': 'DAYA Sérénité — 45 jours', 'libre': 'Montant libre' },
-    FICHES: { '15': { nom: 'DAYA Essentiel', duree: '15 jours', sous: 'Les premiers instants', desc: 'Le retour à la maison, en douceur.' }, '30': { nom: 'DAYA Signature', duree: '30 jours', sous: 'Retrouver son équilibre', desc: 'Un mois pour récupérer, dormir, manger.' }, '45': { nom: 'DAYA Sérénité', duree: '45 jours', sous: 'S’installer dans sa nouvelle vie', desc: 'Six semaines pour bâtir un quotidien serein.' } },
+    FICHES: { '15': { nom: 'DAYA Essentiel', duree: '15 jours', photo: 'https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=800&h=500&fit=crop&q=70&auto=format' }, '30': { nom: 'DAYA Signature', duree: '30 jours', photo: 'https://images.unsplash.com/photo-1544126592-807ade215a0b?w=800&h=500&fit=crop&q=70&auto=format' }, '45': { nom: 'DAYA Sérénité', duree: '45 jours', photo: 'https://images.unsplash.com/photo-1543342384-1f1350e27861?w=800&h=500&fit=crop&crop=faces&q=70&auto=format' } },
     SERVICES: ['Entretien léger et rangement de la maison', 'Préparation des repas', 'Assistance dans les soins quotidiens du nouveau-né', 'Accompagnement nocturne', 'Organisation du quotidien familial', 'Présence humaine et soutien postnatal']
   };
   window.DAYA = D;
