@@ -6,7 +6,7 @@
 <title>Mon espace — DAYA</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/style.css?v=20270101c">
+<link rel="stylesheet" href="assets/style.css?v=20270101d">
 </head>
 <body>
 <header class="nav">
@@ -76,10 +76,31 @@
             </div>
           </div>
 
-          <div id="suite-cagnotte" class="card cream hidden mt">
-            <h3>Votre cagnotte pour ce forfait</h3>
-            <p class="muted" style="margin:6px 0 16px">Donnez-lui un nom, ajoutez une photo et un message pour les parents, puis partagez le lien. L’objectif sera prérempli avec le montant du forfait.</p>
-            <a id="lien-cagnotte" class="btn btn-dark" href="offrir.html#ensemble">Créer ma cagnotte <span class="ic">→</span></a>
+          <form id="form-cag" class="card hidden mt">
+            <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline">
+              <h3>Votre cagnotte</h3>
+              <span class="pill" id="cag-forfait"></span>
+            </div>
+            <div class="row"><label>Prénom(s) des parents<input name="beneficiaires" placeholder="ex. Camille et Louis" required></label><label>Nom de la cagnotte<input name="nom" placeholder="ex. Du repos pour Camille et Louis" required></label></div>
+            <label>Photo <span class="hint">(facultatif, JPG ou PNG)</span><input type="file" name="photoFile" accept="image/*"></label>
+            <label>Message aux parents<textarea name="message" placeholder="Ce que vous voulez leur dire, de la part de tous…" required></textarea></label>
+            <label>Date de clôture<input type="date" name="dateCloture" required></label>
+            <h3 style="margin-top:10px">Votre première contribution</h3>
+            <p class="muted small" style="margin:-6px 0 4px">Vous ouvrez la cagnotte avec le montant de votre choix. Vos proches complèteront ensuite grâce au lien sécurisé.</p>
+            <label>Montant de votre contribution ($ CA)<input type="number" name="montant" min="5" step="5" placeholder="ex. 100" required></label>
+            <h3 style="margin-top:10px">Informations de facturation</h3>
+            <div class="champs-fact"></div>
+            <button class="btn btn-dark" type="submit">Créer ma cagnotte et obtenir le lien <span class="ic">→</span></button>
+            <p class="small muted" style="margin:0">Le paiement sécurisé de votre contribution vous sera proposé à l’ouverture des services.</p>
+            <div id="cag-out"></div>
+          </form>
+
+          <div id="cag-lien" class="card cream hidden mt">
+            <h3>Votre cagnotte est prête</h3>
+            <p class="muted" style="margin:6px 0 14px">Partagez ce lien sécurisé : chaque proche pourra contribuer à son tour, du montant de son choix, sans créer de compte.</p>
+            <div class="row" style="align-items:end"><label>Lien de la cagnotte<input id="cag-url" readonly></label><button type="button" class="btn btn-light" id="cag-copy">Copier le lien</button></div>
+            <div class="share mt" id="cag-share"></div>
+            <div class="mt"><a id="cag-voir" class="btn btn-dark" href="#">Voir ma cagnotte <span class="ic">→</span></a></div>
           </div>
 
           <form id="form-fact" class="card hidden mt">
@@ -87,12 +108,7 @@
               <h3>Informations de facturation</h3>
               <span class="pill" id="fact-forfait"></span>
             </div>
-            <div class="row"><label>Prénom<input name="prenom" required autocomplete="given-name"></label><label>Nom<input name="nom" required autocomplete="family-name"></label></div>
-            <div class="row"><label>Courriel<input type="email" name="courriel" required autocomplete="email"></label><label>Téléphone<input type="tel" name="telephone" required autocomplete="tel"></label></div>
-            <label>Adresse<input name="adresse" required autocomplete="address-line1" placeholder="Numéro et rue"></label>
-            <label>Appartement, suite <span class="hint">(facultatif)</span><input name="adresse2" autocomplete="address-line2"></label>
-            <div class="row"><label>Ville<input name="ville" required autocomplete="address-level2"></label><label>Code postal<input name="codePostal" required autocomplete="postal-code" placeholder="H2X 1Y4"></label></div>
-            <div class="row"><label>Province<select name="province" autocomplete="address-level1"><option>Québec</option><option>Ontario</option><option>Nouveau-Brunswick</option><option>Autre</option></select></label><label>Pays<input name="pays" value="Canada" autocomplete="country-name"></label></div>
+            <div class="champs-fact"></div>
             <button class="btn btn-dark" type="submit">Continuer <span class="ic">→</span></button>
             <div id="fact-out"></div>
           </form>
@@ -144,7 +160,7 @@
     <p class="small center" style="margin-top:36px">© 2026 DAYA · mydaya.ca · Tous droits réservés</p>
   </div>
 </footer>
-<script src="assets/daya.js?v=20270101c"></script>
+<script src="assets/daya.js?v=20270101d"></script>
 <script>
 (() => {
   const u = DAYA.requireUser(); if (!u) return;
@@ -182,38 +198,65 @@
   }
 
   /* Parcours : montant, façon d’offrir, facturation */
-  const parcours = $('#parcours'), ffact = $('#form-fact'), suiteCag = $('#suite-cagnotte');
+  const parcours = $('#parcours'), ffact = $('#form-fact'), fcag = $('#form-cag'), cagLien = $('#cag-lien');
+  const CHAMPS = `
+            <div class="row"><label>Prénom<input name="prenom" required autocomplete="given-name"></label><label>Nom<input name="nom" required autocomplete="family-name"></label></div>
+            <div class="row"><label>Courriel<input type="email" name="courriel" required autocomplete="email"></label><label>Téléphone<input type="tel" name="telephone" required autocomplete="tel"></label></div>
+            <label>Adresse<input name="adresse" required autocomplete="address-line1" placeholder="Numéro et rue"></label>
+            <label>Appartement, suite <span class="hint">(facultatif)</span><input name="adresse2" autocomplete="address-line2"></label>
+            <div class="row"><label>Ville<input name="ville" required autocomplete="address-level2"></label><label>Code postal<input name="codePostal" required autocomplete="postal-code" placeholder="H2X 1Y4"></label></div>
+            <div class="row"><label>Province<select name="province" autocomplete="address-level1"><option>Québec</option><option>Ontario</option><option>Nouveau-Brunswick</option><option>Autre</option></select></label><label>Pays<input name="pays" value="Canada" autocomplete="country-name"></label></div>`;
+  document.querySelectorAll('.champs-fact').forEach(d => d.innerHTML = CHAMPS.replace(/name="nom"/, 'name="nomFact"'));
   let mode = null;
+  function prefill(form) {
+    const user = DAYA.user(), prev = DAYA.facturation() || {};
+    const map = { prenom: 'prenom', nomFact: 'nom', courriel: 'courriel', telephone: 'telephone', ville: 'ville' };
+    Object.entries(map).forEach(([champ, k]) => { if (!form[champ].value) form[champ].value = prev[k] || user[k] || ''; });
+    ['adresse', 'adresse2', 'codePostal', 'province', 'pays'].forEach(k => { if (prev[k]) form[k].value = prev[k]; });
+  }
+  function facturationDe(f) { return { prenom: f.prenom, nom: f.nomFact, courriel: f.courriel, telephone: f.telephone, adresse: f.adresse, adresse2: f.adresse2, ville: f.ville, codePostal: f.codePostal, province: f.province, pays: f.pays }; }
   function showFacturation() {
     if (!choisi) { parcours.classList.add('hidden'); mode = null; return; }
     const f = DAYA.FICHES[choisi];
     $('#recap-photo').src = f.photo; $('#recap-nom').textContent = f.nom; $('#recap-duree').textContent = f.duree + ' d’accompagnement à domicile';
     $('#recap-prix').textContent = DAYA.prix(choisi) || 'Tarif à confirmer';
-    $('#fact-forfait').textContent = f.nom + ' · ' + f.duree;
-    $('#lien-cagnotte').href = 'offrir.html?forfait=' + choisi + '#ensemble';
+    $('#fact-forfait').textContent = f.nom + ' · ' + f.duree; $('#cag-forfait').textContent = f.nom + ' · ' + f.duree;
     mode = null; renderMode();
     parcours.classList.remove('hidden'); parcours.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function renderMode() {
     document.querySelectorAll('.mode-card').forEach(c => c.classList.toggle('on', c.dataset.mode === mode));
-    $('#et2').classList.toggle('on', !!choisi); $('#et3').classList.toggle('on', mode === 'carte');
-    suiteCag.classList.toggle('hidden', mode !== 'cagnotte');
+    $('#et2').classList.toggle('on', !!choisi); $('#et3').classList.toggle('on', !!mode);
+    fcag.classList.toggle('hidden', mode !== 'cagnotte'); cagLien.classList.add('hidden');
     ffact.classList.toggle('hidden', mode !== 'carte');
-    if (mode === 'carte') {
-      const user = DAYA.user(), prev = DAYA.facturation() || {};
-      ['prenom', 'nom', 'courriel', 'telephone', 'ville'].forEach(k => { if (!ffact[k].value) ffact[k].value = prev[k] || user[k] || ''; });
-      ['adresse', 'adresse2', 'codePostal', 'province', 'pays'].forEach(k => { if (prev[k]) ffact[k].value = prev[k]; });
-      $('#fact-out').innerHTML = '';
-    }
-    const cible = mode === 'carte' ? ffact : mode === 'cagnotte' ? suiteCag : null;
+    if (mode === 'carte') { prefill(ffact); $('#fact-out').innerHTML = ''; }
+    if (mode === 'cagnotte') { prefill(fcag); $('#cag-out').innerHTML = ''; }
+    const cible = mode === 'carte' ? ffact : mode === 'cagnotte' ? fcag : null;
     if (cible) setTimeout(() => cible.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
   }
   document.querySelectorAll('.mode-card').forEach(c => c.addEventListener('click', () => { mode = c.dataset.mode; DAYA.track('mode_offre', { forfait: choisi, mode }); renderMode(); }));
+
+  /* Carte-cadeau : facturation */
   ffact.addEventListener('submit', e => {
     e.preventDefault(); const f = DAYA.form(ffact);
-    DAYA.commande({ forfait: choisi, mode: 'carte-cadeau', facturation: f });
+    DAYA.commande({ forfait: choisi, mode: 'carte-cadeau', facturation: facturationDe(f) });
     $('#fact-out').innerHTML = '<div class="notice ok">Vos informations sont enregistrées pour la carte-cadeau ' + DAYA.esc(DAYA.FICHES[choisi].nom) + '. Le paiement sécurisé vous sera proposé à l’ouverture des services.</div>';
   });
+
+  /* Cagnotte : création, première contribution, lien sécurisé */
+  fcag.addEventListener('submit', async e => {
+    e.preventDefault(); const f = DAYA.form(fcag); const fact = facturationDe(f);
+    const photo = await DAYA.readPhoto(fcag.photoFile.files[0]);
+    const c = DAYA.createCagnotte({ nom: f.nom, beneficiaires: f.beneficiaires, forfait: choisi, objectif: DAYA.PRIX[choisi], photo, message: f.message, dateCloture: f.dateCloture, prenomOrg: fact.prenom, courrielOrg: fact.courriel });
+    DAYA.contribute(c.id, { montant: Number(f.montant), prenom: fact.prenom, courriel: fact.courriel, message: '', anonyme: false });
+    DAYA.commande({ forfait: choisi, mode: 'cagnotte', cagnotteId: c.id, montant: Number(f.montant), facturation: fact });
+    const link = location.origin + '/cagnotte.html?id=' + c.id, txt = encodeURIComponent('Offrons du repos à ' + c.beneficiaires + ' avec DAYA : ' + link);
+    $('#cag-url').value = link; $('#cag-voir').href = 'cagnotte.html?id=' + c.id;
+    $('#cag-share').innerHTML = `<a class="btn btn-light btn-sm" href="mailto:?subject=${encodeURIComponent('Un cadeau DAYA pour ' + c.beneficiaires)}&body=${txt}">Courriel</a><a class="btn btn-light btn-sm" href="sms:?&body=${txt}">SMS</a><a class="btn btn-light btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text=${txt}">WhatsApp</a><a class="btn btn-light btn-sm" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}">Facebook</a>`;
+    fcag.classList.add('hidden'); cagLien.classList.remove('hidden'); cagLien.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    renderCagnottes();
+  });
+  $('#cag-copy').addEventListener('click', async () => { const b = $('#cag-copy'); try { await navigator.clipboard.writeText($('#cag-url').value); b.textContent = 'Lien copié ✓'; } catch (e) { $('#cag-url').select(); } });
 
   /* Fenêtre « Plus de détails » */
   const modal = $('#modal');
