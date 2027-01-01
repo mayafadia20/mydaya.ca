@@ -118,7 +118,7 @@
         <a href="#" class="details" data-details="${k}" style="display:inline-block;text-decoration:underline;font-size:.9rem;margin-bottom:14px">Plus de détails</a><br>
         <button class="btn ${choisi === k ? 'btn-light' : 'btn-dark'} btn-sm" data-forfait="${k}">${choisi === k ? 'Forfait choisi ✓' : 'Choisir ce forfait'}</button>
       </div>`).join('');
-    document.querySelectorAll('[data-forfait]').forEach(b => b.addEventListener('click', () => { choisi = b.dataset.forfait; DAYA.saveInterest({ forfait: choisi }); renderForfaits(); }));
+    document.querySelectorAll('[data-forfait]').forEach(b => b.addEventListener('click', () => { choisi = choisi === b.dataset.forfait ? null : b.dataset.forfait; DAYA.saveInterest({ forfait: choisi }); renderForfaits(); }));
     document.querySelectorAll('[data-details]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openDetails(a.dataset.details); }));
   }
 
